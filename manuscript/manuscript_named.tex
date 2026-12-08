@@ -1,0 +1,880 @@
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{lineno}
+\usepackage{adjustbox}
+\usepackage[margin=1in]{geometry} \usepackage{setspace}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\linenumbers
+\raggedbottom
+\setlength{\skip\footins}{15pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+
+\newcommand{\E}{\mathbb{E}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\input{tables/numbers.tex}
+
+\journal{International Journal of Solids and Structures}
+
+\makeatletter\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\let\@oddfoot\@empty\let\@evenfoot\@empty}\makeatother
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Softening-law shape and snap-back in crack-band damage models of concrete}
+
+\author[unm]{Jaykumar Mavani\corref{cor1}}
+\ead{jmavani@unm.edu}
+\author[gtu]{Rushabh Mavani}
+\cortext[cor1]{Corresponding author.}
+\address[unm]{Department of Civil, Construction and Environmental Engineering, The University of New Mexico, Albuquerque, NM 87131, USA}
+\address[gtu]{Gujarat Technological University, Ahmedabad, Gujarat, India}
+
+\begin{abstract}
+\small
+The steepest slope of a tensile softening law sets a stability limit in crack-band damage models. For a bar with uniform uniaxial stress and cohesive-consistent regularization, we show that the critical length for snap-back and the upper bound on band width are both $l_{ch}/\zeta$, where $l_{ch}=EG_F/f_t^2$ and $\zeta=G_F\max|d\sigma/dw|/f_t^2$. Here $E$ is Young's modulus, $G_F$ is the total fracture energy, $f_t$ is the tensile strength, and $\sigma(w)$ is the stress--opening law. Linear softening uniquely minimizes $\zeta$ at $1/2$. If the steepest slope occurs at the peak, $\zeta=G_F/(2G_f)$, where $G_f$ is the initial fracture energy. We derive a separate critical-length relation for total-strain scaling. Representing the integrity of a scalar damage law as a survival function also gives hazard-rate criteria for the stress peak and finite fracture energy. Finite element bar and plane-stress prism simulations check the tensile stability result. Fits to published notched-beam peak loads yield similar errors across the tested shapes and similar initial fracture energies among the piecewise-linear laws. Fits to complete load--crack mouth opening displacement curves give $G_F=\GregGFcMin$--$\GregGFcMax$\,N/m for four nonlinear laws and a higher curve error for linear softening. Joint calibration on notched beams lowers unnotched peak-load RMS error to 12.2--16.8\%, with all peaks still underpredicted. The tensile stability criterion has yet to be tested directly against snap-back measurements.
+\end{abstract}
+
+\begin{keyword}
+crack band model \sep softening law \sep snap-back \sep hazard rate \sep fracture energy \sep concrete
+\end{keyword}
+
+\end{frontmatter}
+\setstretch{1.15}
+
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In quasi-brittle materials such as concrete and rock, the stress transmitted across a crack decreases as the crack opens. In finite element analysis this softening is described by a stress--opening law, or by a stress--strain law in a band of elements. Common choices include linear softening, the bilinear law of \citet{Petersson1981}, exponential softening, and the curve of \citet{Cornelissen1986}, often called Hordijk's law. In rock mechanics, laws built on a Weibull distribution of strength are common \citep{LiCaoSu2012}.
+
+This study is about one family of models: scalar damage models regularized by the crack band method \citep{BazantOh1983,Oliver1989}. In a crack band model, the fracture energy dissipated by one band of elements is fixed. The softening part of the stress--strain law is stretched according to the element size $h$, so that $h$ times the energy per unit volume equals $G_F$ \citep{Hillerborg1976,BazantOh1983}. Any shape can be stretched in this way.
+
+Fracture-energy regularization leaves the shape of the softening law unspecified. Two analysts who use the same $f_t$ and $G_F$ but different shapes can get different structural responses. The shape also sets limits that matter in practice: the largest element for which the stretched law is admissible, and the length of a specimen above which the load--elongation curve snaps back. For linear and exponential softening these limits are classical \citep{Bazant1976,BazantPlanas1998,JirasekBauer2012}. This study expresses these limits for general softening shapes and examines which aspects of the law can be inferred from beam data.
+
+A survival function from reliability theory has the same form as the integrity $1-D(\kappa)$ of a damage law: it starts at one and decreases to zero. In the fibre-bundle model of \citet{Daniels1945}, the stress is $E\varepsilon$ times the fraction of unbroken fibres, which is a survival function \citep{Pradhan2010,HidalgoKunHerrmann2001}. \citet{KrajcinovicSilva1982} built a statistical continuum damage theory on this idea, and \citet{Ren2025} recently generated damage laws from distribution functions of the elastic energy. The hazard rate, generalized failure rate \citep{LarivierePorteus2001,Lariviere2006,BanciuMirchandani2013} and moment inequalities from reliability theory provide tools for deriving peak, energy and calibration criteria for these models.
+
+This study uses the hazard-rate representation to connect the stress peak and fracture energy to the threshold distribution. It then derives crack-band scaling and tensile stability limits for general softening shapes. The numerical and experimental comparisons examine which features of the softening law can be inferred from beam data and how those features affect a prediction in direct tension.
+
+Snap-back means that the elongation of a specimen decreases while its load decreases. Monotonically increasing elongation cannot trace that branch. Experiments and simulations can use local crack opening as the control variable. Uniaxial tension is used for the theory because the stress outside the crack band is uniform. Three-point bending is used for the comparison with experiments because two consistent data sets exist for it. The first gives the peak loads of four sizes and five notch depths cast from one batch of concrete \citep{Hoover2013,HooverBazant2014}. The second gives complete load--CMOD curves of four sizes and three notch depths, also from one batch \citep{Gregoire2013}. Published direct tension softening laws \citep{Petersson1981,Cornelissen1986} complete the data.
+
+% =====================================================================
+\section{Scope and response measures}
+\label{sec:scope}
+
+The analysis begins with the normalized shape of the cohesive softening law. With the normalized opening $\xi = wf_t/G_F$ and the normalized stress $q=\sigma/f_t$, every softening shape is written so that its area is one. The shape factor is the steepest slope of this normalized curve:
+\begin{equation}
+\zeta = \frac{G_F}{f_t^2}\,\max_{w}\left|\frac{d\sigma}{dw}\right| = \max_{\xi}\left|\frac{dq}{d\xi}\right| .
+\label{eq:zeta}
+\end{equation}
+Here $\sigma$ is the cohesive stress (Pa), $w$ the crack opening (m), $f_t$ the tensile strength (Pa) and $G_F$ the total fracture energy (J/m$^2$); $\zeta$ has no unit.
+
+For a bar in uniaxial tension, the critical length $L_c$ is the largest length for which elongation $u$ remains nondecreasing throughout the softening branch.
+\begin{equation}
+L_c = \sup\Bigl\{L : \frac{du}{d\kappa}\ge 0 \ \text{for all}\ \kappa>\kappa_p\Bigr\},
+\label{eq:Lcdef}
+\end{equation}
+where $\kappa$ is the strain in the crack band and $\kappa_p$ the strain at the peak stress.
+
+The element-size limit $h_{max}$ is the largest band width for which the regularized stress--strain law remains single-valued and strain increases along the softening branch.
+
+For a beam in three-point bending, we compare the predicted nominal strength with the measured value using a relative error.
+\begin{equation}
+\sigma_N = \frac{3PS}{2t_bD^2},
+\label{eq:sigmaN}
+\end{equation}
+\begin{equation}
+e = \frac{\sigma_N^{\rm FE}-\sigma_N^{\rm test}}{\sigma_N^{\rm test}} .
+\label{eq:err}
+\end{equation}
+Here $P$ is the peak load (N), $S$ the span, $t_b$ the beam thickness, and $D$ the beam depth (m). This definition is the one used by \citet{HooverBazant2014}.
+
+For full-curve comparisons, we sample the load at $n=120$ equally spaced crack mouth opening displacements (CMOD), $c_i$, from zero to the end of the measured curve.
+\begin{equation}
+e_c = \left[\frac{1}{n}\sum_{i=1}^{n}\left(\frac{P^{\rm FE}(c_i)-P^{\rm test}(c_i)}{P^{\rm test}_{max}}\right)^2\right]^{1/2},
+\label{eq:ec}
+\end{equation}
+where $P^{\rm test}_{max}$ is the measured peak load. Over a set of beams, errors are combined as root mean squares.
+
+The scope is a scalar isotropic damage model with secant unloading. The theory is one-dimensional. Two-dimensional plane-stress analyses with a crack path known from symmetry are used to test it. Curved cracks, nonlocal or gradient regularization, rate effects, cyclic loading and compression are not studied.
+
+% =====================================================================
+\section{Data and material properties}
+\label{sec:data}
+
+Table~\ref{tab:materials} lists the four parameter sets used. Set V is dimensionless and serves the one-dimensional verification. Set P contains representative properties of normal-strength concrete for the two-dimensional verification. Set H is the concrete of the beam tests. Its parameters are those calibrated by \citet{HooverBazant2014}, and its beam geometry is taken from \citet{Wendner2015}. Set G is the concrete of the beam tests of \citet{Gregoire2013}; its elastic modulus is fitted to the measured initial slopes, and $f_t$ and $G_F$ are fitted for each shape (Section~\ref{sec:gregoire}).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Parameter sets and their sources.}
+\label{tab:materials}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}l>{\raggedright}p{0.21\columnwidth}>{\raggedright}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}@{}}
+\toprule
+Set & Quantity & Value & Source\\
+\midrule
+V & $E$, $f_t$, $G_F$ & 1, 1, 1 (so $l_{ch}=1$) & assumed (dimensionless)\\
+P & $E$ & 30\,GPa & assumed, typical concrete\\
+P & $\nu$ & 0.18 (and 0 for checks) & assumed\\
+P & $f_t$, $G_F$ & 3\,MPa, 60\,N/m & assumed, typical concrete\\
+H & $E$, $\nu$ & 41.24\,GPa, 0.17 & \citet{HooverBazant2014}\\
+H & $f_t$ & 3.92\,MPa & \citet{HooverBazant2014}\\
+H & $G_F$, $G_f$ & 70\,N/m, 49.56\,N/m & \citet{HooverBazant2014}\\
+H & bilinear kink & $\sigma_k/f_t=0.15$, $w_k=0.0215$\,mm & \citet{HooverBazant2014}\\
+H & depths $D$ & 40, 92.8, 215, 500\,mm & \citet{Wendner2015}\\
+H & span, length & $S=2.176D$, $2.4D$ & \citet{Wendner2015}\\
+H & thickness & 40\,mm & \citet{Wendner2015}\\
+H & $a_0/D$ & 0, 0.025, 0.075, 0.15, 0.3 & \citet{Wendner2015}\\
+H & mean $\sigma_N$ (18 series) & Table~\ref{tab:hooverfull} & measured, \citet{HooverBazant2014}\\
+G & depths $D$ & 50, 100, 200, 400\,mm & \citet{Gregoire2013,Grassl2012}\\
+G & span, length & $2.5D$, $3.5D$ & \citet{Grassl2012}\\
+G & thickness & 50\,mm & \citet{Grassl2012}\\
+G & $a_0/D$ & 0.5, 0.2, 0 & \citet{Grassl2012}\\
+G & $E$ & \GregE\,GPa & fitted, Section~\ref{sec:gregoire}\\
+G & $\nu$ & 0.2 & assumed\\
+G & $f_t$, $G_F$ & Table~\ref{tab:greg} & fitted for each shape\\
+G & mean load--CMOD curves (12 series) & Fig.~\ref{fig:greg} & measured, \citet{Gregoire2013}\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+The beam series labelled 93\,mm has an actual depth of 92.8\,mm \citep{Wendner2015}, and it is modelled at that depth. The notches of the tests are 1.8\,mm wide \citep{Wendner2015}. In the models they are slits of zero width. The measured thickness differs slightly from the design value of 40\,mm \citep{HooverBazant2014}, and the design value is used. \citet{HooverBazant2014} give the mean measured nominal strength, Eq.~\eqref{eq:sigmaN}, for 18 combinations of depth and notch depth. The relative notch depth 0.025 was tested only for the two larger sizes.
+
+The second dataset comprises mean load--CMOD curves for geometrically similar beams tested by \citet{Gregoire2013}. Beam depths ranged from 50 to 400\,mm, with relative notch depths of 0, 0.2, and 0.5. \citet{Grassl2012} plotted these curves, and the accepted version of their paper (arXiv:1107.2311v2) contains the plots as vector graphics. The curves were read from the drawing commands of these plots, with the axis frame and tick marks as calibration (script \texttt{greg\_extract.py}). The coordinate extraction error is below 0.1\% of the axis range. For the notched beams the CMOD is the opening of the notch mouth; for the unnotched beams it is the opening over a gauge of length $D$ centred at mid-span on the bottom face \citep{Grassl2012}. The notches are modelled as slits, and the load and support plates are not modelled. For the direct-tension comparison, we use the fitted softening laws and reported values of $E$, $f_t$, and $G_F$ from \citet{Petersson1981} and \citet{Cornelissen1986}.
+
+% =====================================================================
+\section{Constitutive model and tensile stability}
+\label{sec:theory}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig1_gfr_peak.pdf}
+\caption{Analytical illustration (dimensionless, $E=\theta=1$). (a) Weibull damage laws $S=\exp[-(\kappa/\theta)^m]$; dots mark the peak from Eq.~\eqref{eq:weibullkp}. (b) Their generalized failure rate crosses $r=1$ at the peak. (c) A mixture of two Weibull populations ($m=12$, $\theta=1$ and $2.2$, weights 0.55 and 0.45) is not IGFR: $r$ crosses 1 twice and the law has two peaks.}
+\label{fig:gfr}
+\end{figure}
+
+\subsection{The damage law as a survival function}
+
+The model is the scalar damage law
+\begin{equation}
+\sigma = \bigl(1-D(\kappa)\bigr)E\varepsilon ,
+\label{eq:law}
+\end{equation}
+\begin{equation}
+\kappa(t) = \max_{\tau\le t}\tilde\varepsilon(\tau),
+\label{eq:kappa}
+\end{equation}
+where $\sigma$ is the stress (Pa), $E$ Young's modulus (Pa), $\varepsilon$ the strain, $D\in[0,1]$ the damage and $\tilde\varepsilon$ the equivalent strain; in one dimension $\tilde\varepsilon=\varepsilon$. Unloading follows the secant to the origin.
+
+The integrity $S=1-D$ starts at one and decreases to zero, like a survival function. We interpret it as the probability that a threshold strain $X$ exceeds $\kappa$:
+\begin{equation}
+S(\kappa) = 1-D(\kappa) = \mathrm{P}(X>\kappa).
+\label{eq:S}
+\end{equation}
+In a fibre bundle with equal load sharing, $X$ is the breaking strain of one fibre \citep{Daniels1945,Pradhan2010}. Here $X$ is only a mathematical device, and no fibres are assumed.
+
+Two tools of reliability theory are used. The hazard rate $\lambda$ is the rate of damage per unit of remaining integrity:
+\begin{equation}
+\lambda(\kappa) = -\frac{S'(\kappa)}{S(\kappa)} = \frac{D'(\kappa)}{1-D(\kappa)}.
+\label{eq:hazard}
+\end{equation}
+Its integral gives back the integrity:
+\begin{equation}
+S(\kappa) = \exp\Bigl(-\int_0^{\kappa}\lambda(s)\,ds\Bigr).
+\label{eq:Sexp}
+\end{equation}
+The generalized failure rate (GFR) is the hazard rate multiplied by the strain \citep{LarivierePorteus2001,Lariviere2006}:
+\begin{equation}
+r(\kappa) = \kappa\,\lambda(\kappa).
+\label{eq:gfr}
+\end{equation}
+Both $\lambda$ (1/strain) and $r$ (no unit) are nonnegative. Table~\ref{tab:dictionary} lists the correspondence used in the rest of the paper.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Correspondence between reliability theory and scalar damage mechanics.}
+\label{tab:dictionary}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}p{0.45\columnwidth}p{0.49\columnwidth}@{}}
+\toprule
+Reliability theory & Damage mechanics \\
+\midrule
+survival function $S$ & integrity $1-D$ \\
+hazard rate $\lambda$ & $D'/(1-D)$; $\lambda\ge0$ means $\dot D\ge 0$\\
+generalized failure rate $r=\kappa\lambda$ & $1-E_t/E_s$, Eq.~\eqref{eq:EtEs}\\
+$r=1$ & peak stress\\
+increasing GFR (IGFR) & a single peak\\
+limit $r_\infty$ of the GFR & finite or infinite fracture energy\\
+second moment $\E[X^2]$ & $2g_f/E$\\
+product of survival functions & $1-D=\prod_i(1-D_i)$\\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Under loading, the damage rate is
+\begin{equation}
+\dot D = \lambda(\kappa)\,S(\kappa)\,\dot\kappa ,
+\label{eq:Ddot}
+\end{equation}
+so damage cannot decrease if and only if $\lambda\ge0$. Under uniaxial loading ($\varepsilon=\kappa$), the tangent stiffness $E_t$ and the secant stiffness $E_s=ES$ satisfy
+\begin{equation}
+\frac{d\sigma}{d\varepsilon} = E\,S(\kappa)\bigl[1-r(\kappa)\bigr],
+\label{eq:tangent}
+\end{equation}
+\begin{equation}
+\frac{E_t}{E_s} = 1-r(\kappa).
+\label{eq:EtEs}
+\end{equation}
+
+Differentiating $\sigma=E\kappa S(\kappa)$ with $S'=-\lambda S$ gives these relations. The GFR is therefore the loss of tangent stiffness relative to the secant stiffness: $r<1$ is hardening, $r=1$ gives zero tangent stiffness and $r>1$ is softening.
+
+\subsection{Stress peak and tail behaviour}
+\label{sec:peak_tail}
+
+The change in sign of the tangent stiffness identifies the peak.
+
+Interior stationary points of $\sigma(\kappa)=E\kappa S(\kappa)$ satisfy
+\begin{equation}
+r(\kappa)=1 .
+\label{eq:peak}
+\end{equation}
+For an increasing generalized failure rate (IGFR), the stress rises where $r<1$ and falls where $r>1$. If $r$ crosses 1 without a plateau at that level, the stress has a single peak at
+\begin{equation}
+\kappa_p = \inf\{\kappa : r(\kappa)\ge1\},
+\label{eq:kp}
+\end{equation}
+with the strength
+\begin{equation}
+\sigma_p = E\,\kappa_p\,S(\kappa_p).
+\label{eq:sp}
+\end{equation}
+
+By Eq.~\eqref{eq:tangent}, the sign of $d\sigma/d\kappa$ is the sign of $1-r$, which changes at most once when $r$ is nondecreasing. Equation~\eqref{eq:peak} is the condition for the revenue-maximizing price in the newsvendor problem \citep{LarivierePorteus2001}, and in fibre-bundle models it gives the critical strain of the bundle \citep{Pradhan2010}. The Weibull, gamma and lognormal distributions are IGFR \citep{Lariviere2006,BanciuMirchandani2013}. For the Weibull law $S=\exp[-(\kappa/\theta)^m]$, with scale $\theta$ and modulus $m$, the GFR is $r=m(\kappa/\theta)^m$, and Eqs.~\eqref{eq:kp} and~\eqref{eq:S} give
+\begin{equation}
+\kappa_p = \theta\,m^{-1/m},
+\label{eq:weibullkp}
+\end{equation}
+\begin{equation}
+S_p = S(\kappa_p) = e^{-1/m}.
+\label{eq:weibullSp}
+\end{equation}
+A mixture of two Weibull populations is not IGFR in general, and it can have two peaks (Fig.~\ref{fig:gfr}(c)).
+
+Let $r(\kappa)\to r_\infty\in(0,\infty)$ as $\kappa\to\infty$. If $r_\infty<1$, the stress eventually increases without bound. If $1<r_\infty<2$, the law softens but its fracture energy is infinite. If $r_\infty>2$, the fracture energy is finite.
+
+The first case follows from $d\ln\sigma/d\ln\kappa = 1-r$. The other two follow from the result of \citet{Lariviere2006} that $\E[X^p]$ is finite for $p<r_\infty$ and infinite for $p>r_\infty$, together with Eq.~\eqref{eq:gf} below. The log-logistic law $S=1/[1+(\kappa/\alpha)^\beta]$ has $r_\infty=\beta$ and passes through all three cases as $\beta$ increases (Fig.~\ref{fig:energy}(b)).
+
+\subsection{Dissipated energy}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.52\textheight,keepaspectratio]{figures/fig2_dissipation.pdf}
+\caption{Analytical and numerical check (dimensionless, $E=1$). (a) Dissipated energy computed from the stress--strain curve (lines) and from the partial second moment of Eq.~\eqref{eq:Wd} (markers) for Weibull ($m=4$), lognormal ($s=0.3$) and gamma ($a=6$) thresholds. (b) Work to the strain $\kappa$ for log-logistic thresholds: it grows without bound for $r_\infty\le2$ and converges for $r_\infty>2$ (see Section~\ref{sec:peak_tail}).}
+\label{fig:energy}
+\end{figure}
+
+The tail result needs the energy in terms of $X$. For monotonic uniaxial loading to $\kappa$ followed by secant unloading, the energy dissipated per unit volume $W_d$ (J/m$^3$) is
+\begin{equation}
+W_d(\kappa) = \int_0^{\kappa}\sigma\,d\varepsilon - \tfrac12\,\sigma(\kappa)\,\kappa = \frac{E}{2}\,\E\bigl[X^2\,\mathbf 1\{X\le\kappa\}\bigr],
+\label{eq:Wd}
+\end{equation}
+where $\mathbf 1\{\cdot\}$ is the indicator function. The total energy density to complete failure is
+\begin{equation}
+g_f = \frac{E}{2}\,\E[X^2].
+\label{eq:gf}
+\end{equation}
+Appendix~\ref{app:derivations} gives the integration by parts. In the fibre picture, each fibre that breaks at strain $x$ loses its elastic energy $Ex^2/2$. For the Weibull law,
+\begin{equation}
+g_f = \frac{E\theta^2}{2}\,\Gamma\!\left(1+\frac{2}{m}\right),
+\label{eq:weibullgf}
+\end{equation}
+where $\Gamma$ is the gamma function.
+
+\subsection{Crack-band regularization}
+
+A crack band law must reproduce $G_F$ for any band width $h$. The energy density is split at the peak:
+\begin{equation}
+g_f = g_{pre} + g_{post}.
+\label{eq:split}
+\end{equation}
+By Eq.~\eqref{eq:Wd}, the pre-peak part is a second moment of the threshold capped at $\kappa_p$:
+\begin{equation}
+g_{pre} = \frac{E}{2}\,\E\bigl[\min(X,\kappa_p)^2\bigr].
+\label{eq:gpre}
+\end{equation}
+After the peak, the stress itself behaves like a survival function, $\sigma=\sigma_pQ(\kappa)$ with $Q(\kappa_p)=1$. Then $S = S_p(\kappa_p/\kappa)\,Q(\kappa)$ and the hazard rates add:
+\begin{equation}
+\lambda(\kappa) = \frac{1}{\kappa} + \mu(\kappa),\qquad \mu = -\frac{Q'}{Q}.
+\label{eq:compete}
+\end{equation}
+In reliability terms, past the peak the threshold is the minimum of two independent variables: a Pareto variable with $r\equiv1$, which alone would give perfect plasticity, and a variable with survival function $Q$, which gives the softening. All shapes used in practice differ only in the second one.
+
+Two crack-band scalings are in use. In the total-strain scaling (variant A), the post-peak branch of a unit-area shape $q$ is stretched in total strain by a factor $s$:
+\begin{equation}
+\sigma = \sigma_p\,q\!\left(\frac{\kappa-\kappa_p}{s}\right),
+\label{eq:varA}
+\end{equation}
+\begin{equation}
+s = \frac{G_F/h - g_{pre}}{\sigma_p}.
+\label{eq:sA}
+\end{equation}
+Equation~\eqref{eq:sA} follows from $g_{post}=\sigma_ps$ and $hg_f=G_F$. The stretched law exists only if $s>0$, which gives the element-size limit
+\begin{equation}
+h < h_A = \frac{G_F}{g_{pre}}.
+\label{eq:hA}
+\end{equation}
+
+\subsubsection{Element-size bound for total-strain scaling}
+For every damage law,
+\begin{equation}
+h_A \le 2\,l_{ch}\,S_p \le 2\,l_{ch},
+\label{eq:markov}
+\end{equation}
+where $l_{ch}=EG_F/\sigma_p^2$ is the characteristic length (m). The first bound is reached only if no damage occurs before the peak.
+
+Markov's inequality applied to $Y=\min(X,\kappa_p)^2$ at the level $\kappa_p^2$ gives $S_p=\mathrm P(Y\ge\kappa_p^2)\le\E[Y]/\kappa_p^2$. With Eq.~\eqref{eq:gpre}, $g_{pre}\ge E\kappa_p^2S_p/2=\sigma_p^2/(2ES_p)$, since $\kappa_p=\sigma_p/(ES_p)$. Then $h_A=G_F/g_{pre}\le2l_{ch}S_p$. Equality requires $Y=\kappa_p^2$ almost surely.
+
+The bound $2l_{ch}$ is known for linear and exponential softening \citep{JirasekBauer2012}. The factor $S_p$ adds that damage before the peak reduces the largest admissible element at least in proportion to the integrity at the peak.
+
+In the cohesive-consistent scaling (variant B), used for laws with a linear elastic branch, the inelastic strain of the band is the crack opening divided by $h$:
+\begin{equation}
+\kappa = \frac{\sigma}{E} + \frac{w}{h},
+\label{eq:varB1}
+\end{equation}
+\begin{equation}
+\sigma = f_t\,q\!\left(\frac{w f_t}{G_F}\right).
+\label{eq:varB2}
+\end{equation}
+In one dimension this reproduces the cohesive crack exactly.
+
+\subsection{Critical length for tensile snap-back}
+
+With the scalings defined, the snap-back question can be answered. The shape factor of Eq.~\eqref{eq:zeta} has a probabilistic meaning. The unit-area shape $q$ is the survival function of a variable $Y$ with mean one, and $-q'$ is its density $f_Y$:
+\begin{equation}
+\zeta = \E[Y]\,\sup_y f_Y(y).
+\label{eq:zetaprob}
+\end{equation}
+For a variant-A branch the same number is $g_{post}\max|d\sigma/d\kappa|/\sigma_p^2$, which does not change under the stretch of Eq.~\eqref{eq:sA}.
+
+A bar of length $L$ and unit cross-section is loaded in tension. A band of width $h$ softens, and the rest of the bar unloads with the secant stiffness $ES_p$. There is no snap-back if and only if
+\begin{equation}
+\max_{\kappa>\kappa_p}\left|\frac{d\sigma}{d\kappa}\right| \le \frac{E\,S_p\,h}{L-h}.
+\label{eq:snapcond}
+\end{equation}
+For variant A, the critical length of Eq.~\eqref{eq:Lcdef} is
+\begin{equation}
+L_c^{A} = h + \frac{E\,S_p\,(G_F-h\,g_{pre})}{\zeta\,\sigma_p^2},
+\label{eq:LcA}
+\end{equation}
+which, for laws with a linear elastic branch, becomes
+\begin{equation}
+L_c^{A} = \frac{l_{ch}}{\zeta} + h\left(1-\frac{1}{2\zeta}\right).
+\label{eq:LcAlin}
+\end{equation}
+For variant B, the critical length does not depend on $h$:
+\begin{equation}
+L_c^{B} = \frac{l_{ch}}{\zeta},
+\label{eq:LcB}
+\end{equation}
+and the element-size limit is
+\begin{equation}
+h < h_B = \frac{l_{ch}}{\zeta}.
+\label{eq:hB}
+\end{equation}
+
+\subsection{Minimum slope magnitude at fixed fracture energy}
+For a nonnegative, nonincreasing, absolutely continuous normalized softening law $q$ with $q(0)=1$ and unit area, let $\max|q^\prime|$ denote the essential supremum of the slope magnitude. Then
+\begin{equation}
+\zeta \ge \frac12 ,
+\label{eq:zetamin}
+\end{equation}
+with equality only for linear softening. Among all shapes with the same $f_t$ and $G_F$, linear softening therefore has the longest snap-back-free bar, Eq.~\eqref{eq:LcB}, and the largest admissible element, Eq.~\eqref{eq:hB}.
+
+To see how the lower bound follows, write $K=\operatorname*{ess\,sup}|q^\prime|$. The bound is immediate if $K$ is infinite. Since $q(0)=1$ and $q\ge0$, $q(\xi)\ge\max(0,1-K\xi)$. Integration gives $1=\int q\,d\xi\ge 1/(2K)$, so $K\ge1/2$, with equality only if $q=\max(0,1-\xi/2)$ almost everywhere.
+
+Appendix~\ref{app:derivations} derives the critical lengths for both scalings. Linear softening ($\zeta=1/2$) recovers the classical $L_c=2l_{ch}$ \citep{Bazant1976,BazantPlanas1998}, and exponential softening ($\zeta=1$) gives $L_c=l_{ch}$. Equations~\eqref{eq:LcAlin} and~\eqref{eq:LcB} also give
+\begin{equation}
+L_c^A - L_c^B = h\left(1-\frac{1}{2\zeta}\right),
+\label{eq:ABdiff}
+\end{equation}
+which vanishes for every $h$ only when $\zeta=1/2$. For any nonlinear shape, the total-strain scaling conserves $G_F$ but makes the stability of the computed response depend on the mesh.
+
+\subsection{Specimen and machine compliance}
+If a notch reduces the cross-section from $A$ to the ligament area $A_{lig}$, and the testing machine has stiffness $k_m$ (N/m), the same argument gives the condition for a stable test:
+\begin{equation}
+L + \frac{EA}{k_m} \le \frac{A}{A_{lig}}\,\frac{l_{ch}}{\zeta}.
+\label{eq:machine}
+\end{equation}
+
+For a single localized opening in series with linear elasticity, the same threshold can be expressed directly in terms of the compliance of a specified displacement channel. Let $C$ be the elastic displacement per unit force included in that channel, so that $u=w+CP$ and $P=A_{lig}\sigma(w)$. Write $K=\max_w|d\sigma/dw|$. During decreasing load, the measured displacement reverses when $du/dw=1+CA_{lig}\sigma'(w)$ becomes negative. Thus the onset is at $CA_{lig}K=1$, and $(L/(EA)+1/k_m)$ is the special case for actuator displacement in Eq.~\eqref{eq:machine}. For a specimen gauge the compliance includes only the elastic deformation spanned by that gauge. This distinction matters when local opening feedback is used to follow a branch that snaps back in a longer gauge or in actuator displacement.
+
+\subsection{Link to initial fracture energy}
+
+The last question is whether $\zeta$ can be measured. The initial fracture energy $G_f$ is the area under the initial tangent of the softening law \citep{BazantPlanas1998,BazantBecqGiraudon2002,HooverBazant2014}:
+\begin{equation}
+G_f = \frac{f_t^2}{2\,|\sigma'(0^+)|}.
+\label{eq:Gf}
+\end{equation}
+When the steepest descent of the law is at the peak, as for linear, bilinear, exponential and Hordijk softening, Eqs.~\eqref{eq:zeta} and~\eqref{eq:Gf} give
+\begin{equation}
+\zeta = \frac{G_F}{2\,G_f},
+\label{eq:zetaGf}
+\end{equation}
+and Eq.~\eqref{eq:LcB} becomes
+\begin{equation}
+L_c = \frac{2EG_f}{f_t^2}.
+\label{eq:LcGf}
+\end{equation}
+The shape factor is the ratio of two quantities that are measured routinely: $G_F$ by the work-of-fracture test and $G_f$ by the size-effect method. By Eq.~\eqref{eq:LcGf}, snap-back in direct tension is controlled by the initial fracture energy, not the total one. For the concrete of set H, $G_F/G_f=1.42$ and $\zeta=\ZetaHov$ \citep{HooverBazant2014}.
+
+% =====================================================================
+\section{Numerical methods and verification}
+\label{sec:method}
+
+\subsection{Numerical implementation}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Critical bar length $L_c/l_{ch}$ from the finite element bar (parameter set V, middle element 2\% weaker, $h=L/N$) and the largest relative difference from the analytical critical length.}
+\label{tab:bar}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llccccc@{}}
+\toprule
+Shape & Variant & $N=5$ & $N=10$ & $N=20$ & $N=40$ & max.\ rel.\ diff.\\
+\midrule
+\tabinput{tables/bar_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Figure~\ref{fig:flow} shows the workflow. Each law is stored as a monotone table of $(\kappa,\sigma)$ pairs built from Eq.~\eqref{eq:varA} or Eqs.~\eqref{eq:varB1}--\eqref{eq:varB2} for the band width $h$, with points concentrated near the peak, where the slope sets $\zeta$. Damage and its derivative follow from the table:
+\begin{equation}
+D = 1-\frac{\sigma(\kappa)}{E\kappa},
+\label{eq:Dtab}
+\end{equation}
+\begin{equation}
+\frac{dD}{d\kappa} = \frac{\sigma-\kappa\,\sigma'(\kappa)}{E\kappa^2}.
+\label{eq:dDtab}
+\end{equation}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=3.5mm and 3mm, every node/.style={font=\scriptsize},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, text width=24mm, fill=blue!4},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box] (a) {shape $q(\xi)$ or\\ threshold law $S(\kappa)$};
+\node[box, right=of a] (b) {hazard calculus:\\ $r$, $\kappa_p$, $g_{pre}$, $\zeta$};
+\node[box, below=of a] (d) {crack-band table\\ $(\kappa,\sigma)$ for given $h$};
+\node[box, below=of b] (c) {limits: $h_A$, $h_B$,\\ $L_c^A$, $L_c^B$};
+\node[box, below=of d] (e) {FE solver: Newton,\\ indirect control};
+\node[box, below=of c] (f) {load--displacement,\\ energy, snap-back};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c);
+\draw[arr] (a) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f); \draw[arr] (c) -- (f);
+\end{tikzpicture}
+\caption{Workflow of this study (schematic). The hazard calculus gives the peak, the energy split, the shape factor and the stability limits before any finite element run; the finite element runs test them.}
+\label{fig:flow}
+\end{figure}
+
+The one-dimensional bar has $N$ equal elements of length $h=L/N$. The middle element is 2\% weaker, so that it localizes while the others stay elastic. Equilibrium is solved by Newton's method with the consistent tangent. The elongation of the weak element is prescribed (indirect displacement control, \citealp{deBorst1987}), so the path can be followed through a snap-back. The solver is not told whether snap-back occurs: it is detected from the computed path, and $L_c$ is found by bisection to a relative tolerance below $10^{-7}$.
+
+The two-dimensional analyses are plane stress and use symmetry: a half model for the beams and a quarter model for the prisms. The crack follows the symmetry plane, which is a known mode-I path. One row of square four-node elements of size $b$ along the symmetry plane can damage. With its mirror image it forms a band of width $h=2b$. Each band element has one damage variable, driven by the equivalent strain at the element centre:
+\begin{equation}
+\tilde\varepsilon = \frac{\langle\bar\sigma_1\rangle}{E},
+\label{eq:rankine}
+\end{equation}
+where $\bar\sigma_1$ is the largest principal effective stress (Pa) and $\langle\cdot\rangle$ its positive part. One damage variable per element prevents stress transfer through undamaged Gauss points of a band element. The elastic elements are the incompatible-mode elements of \citet{TaylorBeresfordWilson1976}, which are exact in pure bending for rectangles, so that elongated elements away from the crack do not lock. Newton's method with the consistent tangent is used, with step cutting and, for very small steps, secant iterations. In the beams the load and the support reactions act at single nodes, and the steel bearing plates of the tests are not modelled; along the notch the symmetry condition is released, so the notch is a slit. In the DENT prisms the band elements of the notch are removed. The control is the crack-mouth opening for the beams and the opening at the edge of the band for the prisms. All runs use variant B.
+
+All scripts are in Python, with an Octave/MATLAB port of the bar solver, and are provided as supplementary material. Every number in the text and tables is written by these scripts from stored result files.
+
+\subsection{Checks of analytical relations}
+
+We checked the closed-form relations in Section~\ref{sec:theory} by numerical evaluation. The checks used numerical differentiation for Eq.~\eqref{eq:tangent}, the location of the stress maximum for Eq.~\eqref{eq:peak}, quadrature for Eqs.~\eqref{eq:Wd} and~\eqref{eq:weibullgf}, and direct integration of the work for the tail criteria in Section~\ref{sec:peak_tail}, for Weibull, lognormal, gamma and log-logistic laws (Figs.~\ref{fig:gfr} and~\ref{fig:energy}). The numerical results agreed within the quadrature accuracy. We generated $2\times10^4$ random monotone piecewise-linear softening curves to check the bound in Eq.~\eqref{eq:zetamin}. The smallest sampled $\zeta$ was $\ZetaRandMin$. The regularized tables reproduce $G_F$ to a relative difference of $\EnTableDev$ for six shapes, both variants and band widths of 1 to 50\,mm.
+
+\subsection{Verification with tensile bars}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.52\textheight,keepaspectratio]{figures/fig4_bar1d.pdf}
+\caption{One-dimensional finite element simulation (parameter set V, middle element 2\% weaker, Newton method with control of the weak element's elongation). (a) Stress versus elongation for a bar of length $1.1\,l_{ch}$, variant B, $N=20$: only the laws with $\zeta>\ZetaSnapBar$ snap back. (b) Critical length versus number of elements: lines from Eqs.~\eqref{eq:LcAlin}--\eqref{eq:LcB}, markers from the finite element bar.}
+\label{fig:bar}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.52\textheight,keepaspectratio]{figures/fig5_variantAB.pdf}
+\caption{One-dimensional finite element simulation, Hordijk softening, $L=0.8\,l_{ch}$, parameter set V, meshes of 4, 8 and 32 elements. (a) Variant A (total-strain scaling): the coarse meshes do not show the snap-back that the 32-element mesh shows. (b) Variant B (cohesive-consistent scaling): snap-back on every mesh.}
+\label{fig:AB}
+\end{figure}
+
+Table~\ref{tab:bar} compares the critical length from the finite element bar with the analytical critical lengths for five shapes, both variants and four meshes, $\BarNcases$ cases in all (parameter set V). The largest relative difference is $\BarMaxErr$, which is the resolution of the tabulated laws. Figure~\ref{fig:bar}(a) shows bars of length $1.1\,l_{ch}$ (variant B, $N=20$). With the strength of the weak element, $L_c^B=\WeakLch\,l_{ch}/\zeta$, which is below $1.1\,l_{ch}$ only for $\zeta>\ZetaSnapBar$. Only the exponential and Hordijk laws snap back, as predicted. The Gaussian law has its steepest slope in the middle of the softening branch rather than at the peak, and the same stability criterion still gives its critical length.
+
+Figure~\ref{fig:AB} shows the mesh dependence predicted by Eq.~\eqref{eq:ABdiff}. A bar of length $0.8\,l_{ch}$ with Hordijk softening snaps back on every mesh with variant B, because $L>L_c^B=\LcBHor\,l_{ch}$. With variant A it is stable on 4 and 8 elements and snaps back on 32 elements.
+
+\subsection{Mesh convergence and energy accounting in two dimensions}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Notched beam ($D=100$\,mm, $S=2.176D$, $a_0=0.3D$, thickness 40\,mm, parameter set P with $\nu=0.18$, variant B): peak load $P_{max}$ [N] for four band widths and Richardson extrapolations, Eq.~\eqref{eq:richardson}, from the two finest and the two middle meshes.}
+\label{tab:beam}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Shape & $h=1.25$ & $h=2.5$ & $h=5$ & $h=10$\,mm & $P_\infty$ (1.25/2.5) & $P_\infty$ (2.5/5)\\
+\midrule
+\tabinput{tables/beam_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.52\textheight,keepaspectratio]{figures/fig7_beam_mesh.pdf}
+\caption{Two-dimensional finite element simulation of the notched beam ($D=100$\,mm, $S=2.176D$, $a_0=0.3D$, thickness 40\,mm, parameter set P with $\nu=0.18$, variant B, crack-mouth-opening control). (a) Load versus crack-mouth opening on the finest mesh ($h=1.25$\,mm, thick lines) and the coarsest mesh ($h=10$\,mm, thin lines). (b) Peak load relative to its extrapolated limit.}
+\label{fig:beam}
+\end{figure}
+
+The beam geometry for the convergence study follows the tests \citep{Wendner2015}: $D=100$\,mm, $S=2.176D$, length $2.4D$, notch depth $0.3D$ and thickness 40\,mm, with parameter set P ($\nu=0.18$). Four meshes with band widths $h=2b$ of 1.25, 2.5, 5 and 10\,mm were run for four shapes (Table~\ref{tab:beam}, Fig.~\ref{fig:beam}). The peak loads converge at first order in $h$: each halving of $h$ halves the change in the peak load. The Richardson estimate
+\begin{equation}
+P_\infty = 2P_{h/2}-P_h
+\label{eq:richardson}
+\end{equation}
+from the two finest meshes and the one from the two middle meshes agree to within $\BeamRich$\% for every shape. On the coarsest mesh ($h/D=0.1$) the peak load is $\BeamCoarseMin$--$\BeamCoarseMax$\% too high. This first-order error is typical of a crack band at a notch tip \citep{JirasekBauer2012}, and Eq.~\eqref{eq:richardson} is used for every beam peak load below. Three-mesh checks on the beams of Section~\ref{sec:hoover} gave observed orders of $\OrderMin$--$\OrderMax$ for notch depths of at least $0.075D$ and $\OrderShMin$--$\OrderShMax$ for the shallow notch of $0.025D$. The shallow notch was therefore extrapolated from three meshes with its observed order.
+
+The dissipated energy was checked on unnotched prisms ($W=50$\,mm, $L=150$\,mm, $b=2.5$\,mm) loaded until the load fell to 0.2\% of its peak. The external work was compared with $G_F$ times the ligament area times the part of the softening curve traversed, plus the elastic energy still stored. With $\nu=0$ the work is within $\EnZeroDev$\% of this value for all four shapes. With $\nu=0.18$ it is $\EnNuMin$--$\EnNuMax$\% lower, close to $1-\nu^2=\OneMinusNuSq$. Once the band has softened, the elastic material next to it restrains its lateral contraction. The Rankine equivalent strain, Eq.~\eqref{eq:rankine}, then grows faster than the axial strain, and the band dissipates about $(1-\nu^2)G_F$. This is a property of the isotropic damage model in a laterally restrained band, not of the shape. It can be removed by calibrating with $G_F/(1-\nu^2)$. Here it is kept, because the model is used as published.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Shape factor of common softening laws}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Shape factor and derived limits (analytical). The last column holds when the steepest descent is at the peak, Eq.~\eqref{eq:zetaGf}; it does not apply to the Gaussian shape.}
+\label{tab:zeta}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccc@{}}
+\toprule
+Shape & $\zeta$ & $L_c^B/l_{ch}$ & $dL_c^A/dh$ & $G_F/G_f$\\
+\midrule
+\tabinput{tables/zeta_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.52\textheight,keepaspectratio]{figures/fig3_shapes.pdf}
+\caption{Analytical illustration. (a) Softening shapes with unit area in the normalized opening $\xi=wf_t/G_F$. (b) Their slopes; the maximum of each curve is $\zeta$, and no shape can go below the linear value $1/2$ (Eq.~\eqref{eq:zetamin}).}
+\label{fig:shapes}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Weibull statistical damage laws (analytical, $E=\theta=1$): integrity at the peak, pre-peak energy, the Markov bound in Eq.~\eqref{eq:markov} and the shape factor of the post-peak branch.}
+\label{tab:weibull}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}ccccc@{}}
+\toprule
+$m$ & $S_p$ & $Eg_{pre}/\sigma_p^2$ & $h_A/(2l_{ch}S_p)$ & $\zeta$\\
+\midrule
+\tabinput{tables/weibull_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Critical prism length $L_c$ [mm] and $L_c\zeta/l_{ch}$ from two-dimensional plane-stress simulations (width 50\,mm, thickness 40\,mm, parameter set P, $b=2.5$\,mm, variant B). Theory: 1 for unnotched prisms, 1.25 for DENT prisms, Eq.~\eqref{eq:machine}.}
+\label{tab:tension}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{unnotched, $\nu=0$} & \multicolumn{2}{c}{unnotched, $\nu=0.18$} & \multicolumn{2}{c}{DENT, $\nu=0.18$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Shape & $\zeta$ & $L_c$ & $L_c\zeta/l_{ch}$ & $L_c$ & $L_c\zeta/l_{ch}$ & $L_c$ & $L_c\zeta/l_{ch}$\\
+\midrule
+\tabinput{tables/tension_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:zeta} gives $\zeta$ and the derived limits for the shapes used here, and Fig.~\ref{fig:shapes} shows them. Linear softening has the lowest possible value, $\zeta=\ZetaLin$. The Hoover--Ba\v{z}ant bilinear law has $\zeta=\ZetaHov$, Petersson's bilinear law $\ZetaPet$, exponential softening $\ZetaExp$ and Hordijk's law $\ZetaHor$. For Weibull statistical laws, which damage before the peak, Table~\ref{tab:weibull} gives the integrity at the peak and the Markov bound in Eq.~\eqref{eq:markov}. The ratio $h_A/(2l_{ch}S_p)$ lies between $\WeibHmin$ and $\WeibHmax$ for $m=1.5$ to 20.
+
+\subsection{Snap-back of prisms in two dimensions}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.52\textheight,keepaspectratio]{figures/fig6_tension2d.pdf}
+\caption{Two-dimensional finite element simulation of prisms in tension (width 50\,mm, thickness 40\,mm, parameter set P, $b=2.5$\,mm, variant B, control of the band opening at the prism edge). (a) $L_c\zeta/l_{ch}$; the theory gives 1 for unnotched and 1.25 for DENT prisms. (b) Load versus elongation of unnotched prisms 250\,mm long with $\nu=0.18$: the laws with $L_c<250$\,mm (exponential, Hordijk) snap back.}
+\label{fig:tension}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Comparison with the mean nominal strengths of the 18 test series of \citet{HooverBazant2014} (two-dimensional plane-stress crack-band simulations, parameter set H, variant B, mesh-extrapolated). Errors are relative to the measured mean. Refit 1: $f_t$ refitted, all 18 series. Refit 2: $f_t$ and $G_F$ refitted, 14 notched series.}
+\label{tab:hoover}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{no refit} & refit 1 & \multicolumn{4}{c}{refit 2 (notched)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}\cmidrule(lr){6-9}
+Shape & $\zeta$ & mean [\%] & RMS [\%] & RMS [\%] & $f_t$ [MPa] & $G_F$ [N/m] & $G_F/2\zeta$ [N/m] & RMS [\%]\\
+\midrule
+\tabinput{tables/hoover_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_hoover.pdf}
+\caption{Measured data of \citet{HooverBazant2014} compared with two-dimensional crack-band simulations (beams with $D=40$--500\,mm, $S=2.176D$, thickness 40\,mm, parameter set H, variant B, mesh-extrapolated peak loads). (a) Size effect for three notch depths: tests (markers) and simulations with the published parameters (lines). (b) Mean error without refit (open markers) and RMS error after refitting $f_t$ and $G_F$ to the notched series (filled markers). (c) Fitted $G_F$ (open) and $G_F/(2\zeta)$ (filled).}
+\label{fig:hoover}
+\end{figure}
+
+The critical-length relation assumes uniform uniaxial stress. To test it in two dimensions, prisms 50\,mm wide and 40\,mm thick with parameter set P were analysed with $b=2.5$\,mm. In the unnotched prisms the band is 2\% weaker so that the rest stays elastic, and $l_{ch}$ refers to the band strength (208\,mm). The double-edge-notched (DENT) prisms have notches of depth $W/10$ on both sides and a band of full strength ($l_{ch}=200$\,mm). Adding a length $\Delta L$ of uniformly stressed prism adds $\Delta L\,P/(EA)$ to the elongation, so one run gives $L_c$ as
+\begin{equation}
+L_c = L_0 + EA\,\min_{\rm post\text{-}peak}\left(-\frac{d\delta_0}{dP}\right),
+\label{eq:Lcpath}
+\end{equation}
+where $\delta_0$ is the elongation of a prism of length $L_0=100$\,mm. Separate simulations confirmed the transition. Each prism follows a monotonic elongation path at $0.99L_c$ and snaps back at $1.01L_c$. Table~\ref{tab:tension} and Fig.~\ref{fig:tension} give the results.
+
+With $\nu=0$, $L_c\zeta/l_{ch}$ lies between $\TenZeroMin$ and $\TenZeroMax$ for all four shapes, so the prism results recover the one-dimensional prediction for this configuration. With $\nu=0.18$, the exponential and Hordijk laws stay within $\TenExpHorDev$\% of the theory, while the linear and Petersson laws give $\TenLin$ and $\TenPet$, equal to $1-\nu^2=\OneMinusNuSq$. This is the lateral restraint found in the energy check. It acts only once the band has softened, so it matters for laws whose steepest slope persists into the damaged state (linear, and the first branch of the bilinear law), and not for laws whose steepest slope is at the peak, where the band is still almost intact.
+
+For the DENT prisms, Eq.~\eqref{eq:machine} with $A/A_{lig}=1.25$ predicts $L_c\zeta/l_{ch}=1.25$. The computed values are $\DentExp$ (exponential), $\DentHor$ (Hordijk), $\DentLin$ (linear) and $\DentPet$ (Petersson); the last two again carry the Poisson factor. In all three configurations $\zeta$ orders the four shapes, and $L_c\zeta/l_{ch}$ varies by at most $\TenSpread$\% between shapes.
+
+\subsection{Comparison with the beam tests of Hoover and Ba\v{z}ant}
+\label{sec:hoover}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Nominal strength $\sigma_N$ [MPa], Eq.~\eqref{eq:sigmaN}: measured means \citep{HooverBazant2014} and mesh-extrapolated simulations with the published $f_t$ and $G_F$ (parameter set H, no refit). Shapes: lin.\ linear, HB Hoover--Ba\v{z}ant bilinear, Pet.\ Petersson bilinear, exp.\ exponential, Hor.\ Hordijk. The series labelled 93\,mm in the source has an actual depth of 92.8\,mm \citep{Wendner2015}.}
+\label{tab:hooverfull}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$a_0/D$ & $D$ [mm] & test & lin. & HB & Pet. & exp. & Hor.\\
+\midrule
+\tabinput{tables/hoover_full.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+All 18 test series were analysed with five shapes: the Hoover--Ba\v{z}ant bilinear law, linear, Petersson's bilinear law, exponential and Hordijk (parameter set H). Every shape uses the same $E$, $\nu$, $f_t$ and $G_F$, Only the softening law changes across the comparisons. Peak loads were extrapolated from $b=D/40$ and $D/80$ (and $D/160$ for $a_0=0.025D$). Table~\ref{tab:hoover} and Fig.~\ref{fig:hoover} summarize the comparison, and Table~\ref{tab:hooverfull} lists every value. Three levels of calibration were used.
+
+With the published parameters and no refit, all shapes underpredict the tests. The mean error grows with $\zeta$: $\HMeanLin$\% for linear ($\zeta=\ZetaLin$), $\HMeanHov$\% for Hoover--Ba\v{z}ant ($\ZetaHov$), $\HMeanExp$\% for exponential ($\ZetaExp$), $\HMeanPet$\% for Petersson ($\ZetaPet$) and $\HMeanHor$\% for Hordijk ($\ZetaHor$). Only the exponential and Petersson laws are out of order, by less than one percentage point. At the same $f_t$ and $G_F$, the choice of shape alone moves the predicted strengths by $\HShift$\%. The calibrated law itself is about 11\% low, so the present model is weaker than the model used for the calibration, which used Mazars' equivalent strain in the code OOFEM \citep{HooverBazant2014}. The reduction in dissipated energy to about $(1-\nu^2)G_F$ found in Section~\ref{sec:method} accounts for part of this. Parameters calibrated in one code do not carry over unchanged to another, and the absolute errors here reflect this.
+
+The second level refits $f_t$ with $G_F$ fixed. No new analyses are needed for this. The model has only one material length, so $\sigma_N/f_t$ is a function of $D/l_{ch}$, $a_0/D$, $\nu$ and the shape, and a change of $f_t$ scales $\sigma_N$ and shifts this function along the $D$ axis. After this refit, the RMS errors over all 18 series are $\HRmsOneExp$\% (exponential), $\HRmsOneHov$\% (Hoover--Ba\v{z}ant), $\HRmsOneLin$\% (linear), $\HRmsOnePet$\% (Petersson) and $\HRmsOneHor$\% (Hordijk).
+
+The final calibration refits $f_t$ and $G_F$ together, by the same scaling, to the $\HfitNotched$ notched series. The tested shapes give similar fit errors, with RMS errors of $\HRmsTwoMin$--$\HRmsTwoMax$\%, so the peak loads of notched beams cannot identify the shape. The fitted $G_F$, however, differs by a factor of $\HGFratio$ between shapes, from $\HGFLin$\,N/m (linear) to $\HGFHor$\,N/m (Hordijk) (Fig.~\ref{fig:hoover}(c)). Equation~\eqref{eq:zetaGf} explains most of this spread. For the three piecewise-linear laws, the fitted $G_F/(2\zeta)$ is $\HGfLin$, $\HGfHov$ and $\HGfPet$\,N/m, equal to within $\HGfPLspread$\%. For the piecewise-linear candidates, this clustering supports interpreting the peak loads as informative about the area under the initial tangent, as \citet{BazantPlanas1998} and \citet{BazantBecqGiraudon2002} argued, and $\zeta$ converts it to $G_F$. For the exponential and Hordijk laws, $G_F/(2\zeta)$ is lower ($\HGfExp$ and $\HGfHor$\,N/m). Their slope decreases immediately after the peak, so the initial tangent does not represent the part of the law that acts at the peak load.
+
+This result matters for snap-back. By Eq.~\eqref{eq:LcGf}, the three piecewise-linear laws fitted to these beams predict nearly the same critical length of a direct tension specimen, $\HLcLin$, $\HLcHov$ and $\HLcPet$\,mm. The exponential and Hordijk fits predict $\HLcExp$ and $\HLcHor$\,mm. Beam peak loads cannot resolve this difference; a direct tension test or a measured complete softening curve can.
+
+\subsection{Snap-back in bending}
+
+\citet{HooverBazant2014} note that the load--displacement relation of these beams exhibits snap-back. In the simulations, the curve of load against net mid-span deflection snaps back in $\HSnapTotal$ of the $\HCases$ cases, all of them unnotched or shallow-notched beams or beams 500\,mm deep. The count per shape is $\HSnapLin$ (linear), $\HSnapHov$ (Hoover--Ba\v{z}ant), $\HSnapPet$ (Petersson), $\HSnapHor$ (Hordijk) and $\HSnapExp$ (exponential), close to the reverse of the order of $\zeta$. In bending the stress outside the band is not uniform, and snap-back comes from crack propagation once the fracture process zone is short compared with the ligament. A short softening tail, such as linear softening, which ends at $w=2G_F/f_t$, gives a short process zone and a more brittle beam. The uniform-tension criterion does not describe this mechanism.
+
+\subsection{Load--CMOD curves and transfer to unnotched beams}
+\label{sec:gregoire}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Comparison with the mean load--CMOD curves of \citet{Gregoire2013} (two-dimensional plane-stress crack-band simulations, parameter set G, $E=\GregE$\,GPa, variant B, mesh-extrapolated). Peak fit: $f_t$ and $G_F$ fitted to the 8 notched peak loads. Curve fit: $f_t$ and $G_F$ fitted to the 8 notched curves with the error of Eq.~\eqref{eq:ec}. Errors are RMS values over the 8 notched beams; the last column is the RMS error of the 4 unnotched peak loads predicted with the curve-fit parameters. Units: $f_t$ in MPa, $G_F$ and $G_F/2\zeta$ in N/m, errors in \%.}
+\label{tab:greg}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& & \multicolumn{5}{c}{peak fit} & \multicolumn{4}{c}{curve fit} & unnotched\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-11}\cmidrule(lr){12-12}
+Shape & $\zeta$ & $f_t$ & $G_F$ & $G_F/2\zeta$ & peak & curve & $f_t$ & $G_F$ & curve & peak & peak\\
+\midrule
+\tabinput{tables/greg_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig9_gregoire.pdf}
+\caption{Measured mean load--CMOD curves of \citet{Gregoire2013} (beams with $D=50$--400\,mm, span $2.5D$, thickness 50\,mm, curves extracted from the vector plots of \citet{Grassl2012}) compared with two-dimensional crack-band simulations (parameter set G, $E=\GregE$\,GPa, variant B, CMOD control, mesh-extrapolated). (a), (b) Notched beams with $f_t$ and $G_F$ fitted to the complete curves, for the best shape and for linear softening. (c) Unnotched beams predicted with the same parameters; the CMOD is the opening over a gauge of length $D$. (d) Curve error, Eq.~\eqref{eq:ec}, of the 8 notched beams with parameters fitted to the curves (filled) and to the peak loads only (open).}
+\label{fig:greg}
+\end{figure}
+
+The beams of \citet{Gregoire2013} were analysed with the same five shapes. To fit parameters without new analyses, the dimensional argument of Section~\ref{sec:hoover} is applied to the whole curve: for a given shape, notch depth and $\nu$,
+\begin{equation}
+\frac{P}{bDf_t} = \Phi\left(\frac{E\,\mathrm{CMOD}}{f_tD};\ \frac{D}{l_{ch}}\right).
+\label{eq:Phi}
+\end{equation}
+$\Phi$ was computed for ten values of $D/l_{ch}$ between 0.06 and 1.5, with $b=D/40$ and $D/60$ and first-order Richardson extrapolation, and interpolated linearly in $\log(D/l_{ch})$. The elastic modulus follows from the initial slopes of the notched curves, because the elastic compliance does not depend on the shape. The median of the eight slopes gives $E=\GregE$\,GPa (single values $\GregEmin$--$\GregEmax$\,GPa; the two smallest beams with the short notch give the lowest values).
+
+Fitted to the eight notched peak loads, the tested shapes have similar RMS errors of $\GregPkMin$--$\GregPkMax$\% (Table~\ref{tab:greg}), as for the beams of Hoover and Ba\v{z}ant. The fitted $G_F$ again differs by a factor of $\GregGFratio$, from $\GregGFLin$\,N/m (linear) to $\GregGFHor$\,N/m (Hordijk), and for the three piecewise-linear laws $G_F/(2\zeta)$ is $\GregGfLin$, $\GregGfHov$ and $\GregGfPet$\,N/m, equal to within $\GregGfPLspread$\%. For this second concrete, the three piecewise-linear fits again give similar initial fracture energies while their total fracture energies differ.
+
+The full curves expose a difference that was difficult to resolve from the peak loads. With the peak-fit parameters, the curve error grows with $\zeta$, from $\GregCPLin$\% (linear) to $\GregCPHor$\% (Hordijk) (Fig.~\ref{fig:greg}(d)): a large $\zeta$ needs a large $G_F$ to reach the measured peaks, and the tails are then too high. Fitted to the complete curves, the four nonlinear shapes reach curve errors of $\GregCCmin$--$\GregCCmax$\% with $G_F=\GregGFcMin$--$\GregGFcMax$\,N/m, while linear softening remains at $\GregCCLin$\% with $G_F=\GregGFcLin$\,N/m (Fig.~\ref{fig:greg}(a,b)). Its cohesive stress vanishes at $w=2G_F/f_t$, while the measured beam loads persist to large openings.
+
+A fit to the curves and the peak loads together, with equal weights, gives the same ranking: the error is $\GregJLin$\% for linear softening and $\GregJmin$--$\GregJmax$\% for the nonlinear shapes, with $G_F=\GregJGFmin$--$\GregJGFmax$\,N/m.
+
+Two discrepancies remain. The curve fits underpredict the notched peak loads by $\GregPCmin$--$\GregPCmax$\% (RMS) for the nonlinear shapes, and $G_F$ from the tails ($\approx\GregGFcMin$--$\GregGFcMax$\,N/m) is below the $G_F/(2\zeta)$ that the peak loads require of the piecewise-linear laws. By Eq.~\eqref{eq:zetamin}, this cannot hold for a law whose steepest slope is at the peak, since then $\zeta\ge1/2$ means $G_F\ge G_f$. This discrepancy indicates a limitation of the model. The formulation uses a Rankine equivalent strain, plane stress, and nodal loads and also predicts lower strengths than the model used to calibrate the Hoover--Ba\v{z}ant data (Section~\ref{sec:hoover}), and it underpredicts the unnotched beams by $\GregUnMin$--$\GregUnMax$\% for every shape (Fig.~\ref{fig:greg}(c)). \citet{Grassl2012} found that their meso-scale analyses also underpredict the peaks of the largest unnotched and short-notched beams. These discrepancies limit the interpretation of the fitted energies and the ranking to the model and data considered here. Appendix~\ref{app:robust} repeats the curve fit with $\RobN$ variations of the data and the error measure: post-peak parts only, openings up to 0.25\,mm, $E$ changed by $\pm10$\%, one notch depth at a time, and each beam left out in turn. Linear softening has the largest error in every variation, by a factor of $\RobRatioMin$--$\RobRatioMax$ over the best nonlinear shape, and the nonlinear shapes give $G_F=\RobGFmin$--$\RobGFmax$\,N/m.
+
+As a check on transfer across notch conditions, we used the existing joint peak-and-curve calibrations, obtained from the eight notched configurations, to predict the four unnotched peak loads. The root-mean-square relative peak error across the four unnotched configurations was 12.2--16.8\% over the five shapes, compared with 19.6--27.4\% using the complete-curve calibrations. All joint predictions remained below the measured peaks.
+
+Peak-only calibration could be evaluated across all four unnotched configurations for the linear law alone because the other calibrated parameter sets exceeded the simulated dimensionless grid for at least one configuration. Joint calibration reduces the error in the held-out predictions, and all four depths retain a negative peak-load bias. No unnotched data were used to fit these parameters. The supplementary script \texttt{unnotched\_calibration\_audit.py} reports the residuals by depth and shape.
+
+\subsection{Shape factor of measured softening laws}
+\label{sec:measured}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Shape factor of softening laws obtained from tests (analytical evaluation of published laws). $l_{ch}=EG_F/f_t^2$ and $L_c=l_{ch}/\zeta$ are given where $E$, $f_t$ and $G_F$ are reported. NC: normal-weight, LC: lightweight concrete.}
+\label{tab:measzeta}
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}>{\raggedright}p{0.25\columnwidth}>{\raggedright}p{0.33\columnwidth}ccc@{}}
+\toprule
+Source & Law & $\zeta$ & $l_{ch}$ [mm] & $L_c$ [mm]\\
+\midrule
+\tabinput{tables/measzeta_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Equation~\eqref{eq:zeta} can be evaluated for any published softening law. Table~\ref{tab:measzeta} does so for laws fitted to direct tension tests and for the two beam data sets. For the law of \citet{Cornelissen1986}, $\zeta$ follows from its slope at $w=0$ and the measured $G_F$: $\MzNC$ for normal-weight and $\MzLC$ for lightweight concrete. For the normal-weight concrete, $G_F/G_f=\MzNCratio$, close to the ratio of 2.5 that \citet{BazantBecqGiraudon2001} adopted from 238 test series, which corresponds to $\zeta=\MzBBG$. Every value lies between $\MzMin$ and $\MzMax$, well above the linear value $1/2$. The critical lengths of the two concretes of \citet{Cornelissen1986}, $\MzNCLc$ and $\MzLCLc$\,mm, are of the order of their specimen length of 250\,mm; their deformations were measured over a 35\,mm gauge. A design based on linear softening, $L_c=2l_{ch}$, overestimates the critical length by the factor $2\zeta$, which is $\MzTwoMin$--$\MzTwoMax$ for the laws of Table~\ref{tab:measzeta}.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Stability in tension and bending}
+
+In uniform tension, the softening band and the elastic remainder of the specimen act in series. Snap-back starts where the band's softening stiffness first exceeds the elastic unloading stiffness of the remainder, and only the steepest slope of the softening curve enters. Normalizing that slope by $f_t^2/G_F$ gives $\zeta$. Among curves with the same $f_t$ and $G_F$, the linear law has the smallest maximum slope magnitude. In bending, the process zone moves through a stress gradient, and the length of the softening tail controls the response after the peak; the beam results of Section~\ref{sec:results} show that $\zeta$ does not order snap-back there.
+
+\subsection{Relation to earlier work}
+
+The representation of damage by a threshold distribution, with the stress $E\varepsilon(1-F)$ and the peak condition, comes from fibre-bundle models \citep{Daniels1945,Pradhan2010} and statistical damage theory \citep{KrajcinovicSilva1982}. That the dissipated energy is the energy of the broken fibres is implicit in fibre-bundle energy balances. Stability criteria based on the steepest slope of the stress--opening relation precede this work \citep{VanMierShi2002}. The snap-back lengths $2l_{ch}$ (linear) and $l_{ch}$ (exponential) are classical \citep{Bazant1976,BazantPlanas1998,Carpinteri1989}. \citet{Ren2025} generates damage laws from distribution functions but does not consider the hazard rate, crack bands or snap-back.
+
+The present analysis uses the GFR as a tangent-to-secant stiffness measure and applies the peak and tail criteria from revenue management \citep{LarivierePorteus2001,Lariviere2006}. The crack-band results give a bound on element width for total-strain scaling and critical-length relations for both scalings. They also show why linear softening minimizes the normalized slope and when the slope can be inferred from $G_F/(2G_f)$. The two beam comparisons examine the practical consequences for calibration. That beam peak loads determine $G_f$ rather than $G_F$ agrees with \citet{BazantPlanas1998} and \citet{BazantBecqGiraudon2002}; the present fits show similar $G_F$ estimates for four nonlinear laws when the complete curves are used. The conversion to $G_f$ applies when the steepest slope occurs at the peak.
+
+Data-driven surrogates offer a way to examine how this constitutive response affects spatial fracture predictions. For dielectric nanocomposites, \citet{DeanEtAl2026} trained convolutional neural networks on electromechanical phase-field simulations to predict crack paths. A related study in concrete could vary softening laws at fixed strength and fracture energy to test which aspects of the law a crack-path surrogate must retain.
+
+\subsection{Implications for calibration and mesh design}
+
+For cohesive-consistent scaling in uniform tension, $E$, $f_t$, $G_F$ and $\zeta$ determine the critical length and the mesh-size bound. When both $G_F$ and $G_f$ are measured, their ratio determines $\zeta$ for laws with the steepest slope at the peak. In the beam calibrations here, peak loads constrain the initial fracture energy for piecewise-linear laws, while several shapes and critical lengths remain compatible with the fits. Without such data, the measured laws of Table~\ref{tab:measzeta} suggest $\zeta$ between $\MzMin$ and $\MzMax$ for concrete, and linear softening should not be used to size tension specimens. For cohesive-consistent bands the element size must satisfy $h<l_{ch}/\zeta$, and for laws with damage before the peak $h<2l_{ch}S_p$. For stability studies with nonlinear shapes, the cohesive-consistent scaling should be used, because the total-strain scaling shifts the snap-back limit by $h(1-1/2\zeta)$. Direct tension tests can be sized with Eq.~\eqref{eq:machine} and the measured $\zeta$ rather than with the linear-softening value.
+
+\subsection{A direct test of the compliance threshold}
+\label{sec:direct_test}
+\citet{VanMierShi2002} review earlier steepest-slope stability criteria and report direct-tension experiments with varied loading-chain compliance in sandstone. They also describe concrete size-effect tests in which local deformation feedback allowed recording through global snap-back. These observations motivate distinguishing loss of monotonicity in a global displacement channel from loss of control of the test. They do not establish the value of the critical compliance for the concrete and cohesive law considered here.
+
+A test of the criterion would first estimate $K$ from short-gauge companion specimens cast from the same batch, using compliance-corrected local opening, and carry uncertainty in the slope estimate into the predicted threshold $C_\mathrm{crit}=1/(A_{lig}K)$. The test series would then vary the independently measured elastic compliance across the predicted threshold while keeping cross section, material and local feedback geometry fixed. The load, local opening, specimen elongation and actuator displacement would be recorded synchronously. A reversal requires decreasing global displacement and decreasing load during increasing local opening, resolved beyond measurement noise. Short-gauge feedback can allow the measurement to continue through this reversal. The same global displacement channel must be used to determine $C$ and to classify the reversal. Using companion specimens for calibration avoids extracting the slope and testing its prediction on the same record. A load drop without resolved displacement reversal would be reported separately.
+
+\subsection{Model and data limitations}
+
+The tensile criteria assume uniaxial loading with uniform stress outside the band. The prism simulations quantify how the prediction changes with lateral restraint and notching. Bending introduces a stress gradient and a different mechanism for snap-back. The two-dimensional analyses use isotropic damage with a Rankine equivalent strain and a crack path known from symmetry, and they dissipate about $(1-\nu^2)G_F$ in a laterally restrained band. Curved cracks, other equivalent strains and nonlocal or gradient models were not studied.
+
+The experimental comparisons use mean responses of two concretes from two laboratories; the curves of \citet{Gregoire2013} were read from published vector plots, not from the raw records. The model underpredicts the unnotched beams of \citet{Gregoire2013} by $\GregUnMin$--$\GregUnMax$\% and cannot fit their notched peaks and tails with one parameter set for any of the five shapes, which limits the quantitative use of these fits. The complete-curve errors are similar among the four nonlinear laws, and linear softening gives the highest error. The snap-back of individual specimens is not reported in these tests, so the tensile stability criterion remains to be tested directly. Equation~\eqref{eq:LcGf} is a prediction that a direct tension series with varied specimen length or machine stiffness could check. Rate effects, cyclic loading and compression are outside the scope.
+
+% =====================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+Treating $1-D$ as a survival function brings the hazard rate to damage mechanics. The generalized failure rate equals one minus the ratio of tangent to secant stiffness. The stress reaches an interior peak when $r$ crosses 1 from below. A limiting value above 2 implies finite fracture energy, while a limit below 2 implies divergence. The dissipated energy is $E/2$ times a partial second moment of the threshold strain, and the element size of a total-strain crack band is bounded by $2l_{ch}S_p$.
+
+In uniform tension, cohesive-consistent scaling gives $L_c=l_{ch}/\zeta$ and requires $h<L_c$, with $\zeta=G_F\max|d\sigma/dw|/f_t^2$. Linear softening uniquely minimizes $\zeta$ at $1/2$. For total-strain scaling, $L_c$ also depends on the band width and pre-peak response. Finite element bars reproduce the theory to $\BarMaxErr$. In two-dimensional prisms, $L_c\zeta/l_{ch}$ is $\TenZeroMin$--$\TenZeroMax$ with $\nu=0$. With $\nu=0.18$ it drops to $1-\nu^2$ for laws whose steepest slope persists into the damaged state.
+
+For laws whose steepest slope is at the peak, $\zeta=G_F/(2G_f)$. In the 18 beam test series of Hoover and Ba\v{z}ant, the shape shifts the predicted strength by $\HShift$\% at equal $f_t$ and $G_F$. With both refitted, all shapes fit the notched beams to $\HRmsTwoMin$--$\HRmsTwoMax$\%, and for the piecewise-linear laws the fitted $G_F/(2\zeta)$ agrees to within $\HGfPLspread$\%. The beams of Gr\'egoire et al.\ give the same result ($\GregPkMin$--$\GregPkMax$\% and $\GregGfPLspread$\%): the peak-load fits give similar initial fracture energies for the piecewise-linear candidates, while several candidate shapes fit similarly.
+
+The complete load--CMOD curves of Gr\'egoire et al.\ yield $G_F=\GregGFcMin$--$\GregGFcMax$\,N/m for the four tested nonlinear shapes. Linear softening has a curve error of $\GregCCLin$\%, compared with $\GregCCmin$--$\GregCCmax$\% for the nonlinear laws. Softening laws obtained from tests have $\zeta=\MzMin$--$\MzMax$, so linear softening overestimates their snap-back length by a factor of $\MzTwoMin$--$\MzTwoMax$. In the beam simulations, $\zeta$ does not order bending snap-back. The uniform-stress tensile criterion does not apply to these beams.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Jaykumar Mavani:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review and editing.
+
+\textbf{Rushabh Mavani:} Methodology (assistance with derivations), Validation (checking derivations and manuscript content), Writing -- original draft, Writing -- review and editing (including manuscript formatting).
+
+\section*{Declaration of competing interest}
+Jaykumar Mavani declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The supplementary archive contains analysis scripts, stored simulation results and curve coordinates extracted from published vector plots. The experimental sources are the published mean strengths of \citet{HooverBazant2014}, the mean load--CMOD curves of \citet{Gregoire2013} as plotted by \citet{Grassl2012}, and the softening laws of \citet{Petersson1981} and \citet{Cornelissen1986}.
+
+\appendix
+\section{Derivation of energy and stability relations}
+\label{app:derivations}
+
+\subsection{Dissipated energy and threshold moments}
+ Under monotonic loading $\varepsilon=\kappa$ and $\sigma=E\kappa S(\kappa)$. Integration by parts with the density $f=-S'$ gives
+\begin{equation}
+\int_0^\kappa E x S(x)\,dx = \frac{E\kappa^2}{2}S(\kappa) + \frac{E}{2}\int_0^\kappa x^2 f(x)\,dx .
+\label{eq:ibp}
+\end{equation}
+The first term on the right is the elastic energy recovered by secant unloading, $\sigma\kappa/2$. The second term is $(E/2)\E[X^2\mathbf 1\{X\le\kappa\}]$. Letting $\kappa\to\infty$ gives Eq.~\eqref{eq:gf} when $\E[X^2]<\infty$, because $\kappa^2S(\kappa)\to0$ in that case. The rate form is the usual damage dissipation:
+\begin{equation}
+\dot W_d = \tfrac12 E\kappa^2 f(\kappa)\,\dot\kappa = Y\dot D,\qquad Y=\tfrac12E\kappa^2 .
+\label{eq:rate}
+\end{equation}
+
+\subsection{Bar elongation for both crack-band scalings}
+ The stress is uniform along the bar. For a band strain $\kappa>\kappa_p$, the rest of the bar is on its secant branch with strain $\sigma/(ES_p)$. The elongation and its derivative are
+\begin{equation}
+u(\kappa) = h\,\kappa + (L-h)\,\frac{\sigma(\kappa)}{E S_p},
+\label{eq:elong}
+\end{equation}
+\begin{equation}
+\frac{du}{d\kappa} = h + \frac{L-h}{ES_p}\,\frac{d\sigma}{d\kappa}.
+\label{eq:dudk}
+\end{equation}
+Snap-back means $du/d\kappa<0$ somewhere on the softening branch, which gives Eq.~\eqref{eq:snapcond}. For variant A, $\max|d\sigma/d\kappa|=\sigma_p\zeta/s$ with $s$ from Eq.~\eqref{eq:sA}; substitution gives Eq.~\eqref{eq:LcA}, and Eq.~\eqref{eq:LcAlin} follows with $S_p=1$ and $g_{pre}=\sigma_p^2/(2E)$. For variant B, Eqs.~\eqref{eq:varB1}--\eqref{eq:varB2} give
+\begin{equation}
+u = w + \frac{L\sigma}{E},
+\label{eq:uB}
+\end{equation}
+so $du/dw = 1 + (L/E)\,d\sigma/dw$, and there is no snap-back if and only if $L\le E/\max|d\sigma/dw| = l_{ch}/\zeta$. At the element level, $d\kappa/dw = (1/E)\,d\sigma/dw + 1/h$ must stay positive, which gives Eq.~\eqref{eq:hB}. For a notched prism, the band carries $P/A_{lig}$ while the rest carries $P/A$; repeating the argument with the machine compliance $1/k_m$ in series gives Eq.~\eqref{eq:machine}.
+
+\section{Standard laws in hazard form}
+\label{app:laws}
+For variant A with a linear elastic branch ($\kappa_0=f_t/E$, $\kappa\ge\kappa_0$, $y=(\kappa-\kappa_0)/s$), the exponential law has
+\begin{equation}
+S=\frac{\kappa_0}{\kappa}e^{-y},\qquad \lambda = \frac1\kappa+\frac1s,\qquad r = 1+\frac{\kappa}{s},
+\label{eq:expo}
+\end{equation}
+and the linear law has
+\begin{equation}
+S=\frac{\kappa_0}{\kappa}\Bigl(1-\frac y2\Bigr),\qquad \lambda = \frac1\kappa+\frac{1}{2s-(\kappa-\kappa_0)} .
+\label{eq:lin}
+\end{equation}
+The exponential law has a constant softening hazard $1/s$; the linear law has a softening hazard that becomes infinite at the end of softening. Both have $r(\kappa_0^+)>1$, so the peak is at $\kappa_0$.
+
+\section{Robustness of the comparison with the curves of Gr\'egoire et al.}
+\label{app:robust}
+
+Table~\ref{tab:robust} repeats the curve fit of Section~\ref{sec:gregoire} with one choice changed at a time. For each variation, $f_t$ and $G_F$ of every shape are refitted. The error measure is Eq.~\eqref{eq:ec}, restricted where stated.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Curve error (\%) of the curve fit to the notched beams of \citet{Gregoire2013} for each shape and each variation (two-dimensional crack-band simulations, parameter set G). Ratio: error of linear softening divided by the smallest error of the four nonlinear shapes. Last column: range of fitted $G_F$ (N/m) of the nonlinear shapes. Lin.: linear, HB: Hoover--Ba\v{z}ant, Pet.: Petersson, Exp.: exponential, Hor.: Hordijk.}
+\label{tab:robust}
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}>{\raggedright}p{0.30\columnwidth}ccccccc@{}}
+\toprule
+Variation & Lin. & HB & Pet. & Exp. & Hor. & Ratio & $G_F$\\
+\midrule
+\tabinput{tables/robust_table.tex}
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+Generative AI tools were used to assist with wording, formatting, and implementation support. The authors reviewed and edited the content and take full responsibility for it.
+
+\small\setstretch{1}\setlength{\bibsep}{2pt}
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

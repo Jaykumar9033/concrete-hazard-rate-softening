@@ -1,0 +1,53 @@
+[
+ {
+  "source": "Cornelissen et al. (1986), NC",
+  "cite": "\\citet{Cornelissen1986}, NC",
+  "kind": "direct tension, fitted curve",
+  "E": 39270.0,
+  "ft": 3.2,
+  "GF": 0.1,
+  "lch": 383.49609374999994,
+  "zeta": 1.3588406177307206,
+  "zeta_curve_area": 1.3545928856571492,
+  "Gf": 0.036796074055764225,
+  "Lc": 282.22301331442594
+ },
+ {
+  "source": "Cornelissen et al. (1986), LC",
+  "cite": "\\citet{Cornelissen1986}, LC",
+  "kind": "direct tension, fitted curve",
+  "E": 22420.0,
+  "ft": 2.43,
+  "GF": 0.061,
+  "lch": 231.60764788565425,
+  "zeta": 1.012547322237685,
+  "zeta_curve_area": 1.0048712548037648,
+  "Gf": 0.03012204894542246,
+  "Lc": 228.737603467077
+ },
+ {
+  "source": "Hoover and Bazant (2014)",
+  "cite": "\\citet{HooverBazant2014}",
+  "kind": "bilinear law calibrated on beam tests",
+  "E": 41240.0,
+  "ft": 3.92,
+  "GF": 0.07,
+  "lch": 187.8644314868805,
+  "zeta": 0.7058159232072275,
+  "zeta_from_ratio": 0.7062146892655368,
+  "Gf": 0.04956,
+  "Lc": 266.1663265306123
+ },
+ {
+  "source": "Petersson (1981)",
+  "cite": "\\citet{Petersson1981}",
+  "kind": "bilinear law fitted to direct tension tests",
+  "zeta": 0.8333333333333333
+ },
+ {
+  "source": "Bazant and Becq-Giraudon (2001)",
+  "cite": "\\citet{BazantBecqGiraudon2001}",
+  "kind": "$G_F=2.5\\,G_f$ from 238 test series",
+  "zeta": 1.25
+ }
+]

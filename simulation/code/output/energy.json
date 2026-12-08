@@ -1,0 +1,286 @@
+{
+ "table": [
+  {
+   "shape": "linear",
+   "variant": "A",
+   "h": 1.0,
+   "ratio": 1.0
+  },
+  {
+   "shape": "linear",
+   "variant": "A",
+   "h": 10.0,
+   "ratio": 1.0
+  },
+  {
+   "shape": "linear",
+   "variant": "A",
+   "h": 50.0,
+   "ratio": 1.0000000000000002
+  },
+  {
+   "shape": "linear",
+   "variant": "B",
+   "h": 1.0,
+   "ratio": 1.0
+  },
+  {
+   "shape": "linear",
+   "variant": "B",
+   "h": 10.0,
+   "ratio": 1.0
+  },
+  {
+   "shape": "linear",
+   "variant": "B",
+   "h": 50.0,
+   "ratio": 1.0000000000000002
+  },
+  {
+   "shape": "bilinear",
+   "variant": "A",
+   "h": 1.0,
+   "ratio": 1.0000000008438272
+  },
+  {
+   "shape": "bilinear",
+   "variant": "A",
+   "h": 10.0,
+   "ratio": 1.0000000008247938
+  },
+  {
+   "shape": "bilinear",
+   "variant": "A",
+   "h": 50.0,
+   "ratio": 1.0000000007401995
+  },
+  {
+   "shape": "bilinear",
+   "variant": "B",
+   "h": 1.0,
+   "ratio": 1.000000000845942
+  },
+  {
+   "shape": "bilinear",
+   "variant": "B",
+   "h": 10.0,
+   "ratio": 1.0000000008459422
+  },
+  {
+   "shape": "bilinear",
+   "variant": "B",
+   "h": 50.0,
+   "ratio": 1.000000000845942
+  },
+  {
+   "shape": "exponential",
+   "variant": "A",
+   "h": 1.0,
+   "ratio": 1.000000033250004
+  },
+  {
+   "shape": "exponential",
+   "variant": "A",
+   "h": 10.0,
+   "ratio": 1.000000032500004
+  },
+  {
+   "shape": "exponential",
+   "variant": "A",
+   "h": 50.0,
+   "ratio": 1.0000000291666702
+  },
+  {
+   "shape": "exponential",
+   "variant": "B",
+   "h": 1.0,
+   "ratio": 1.0000000333333374
+  },
+  {
+   "shape": "exponential",
+   "variant": "B",
+   "h": 10.0,
+   "ratio": 1.0000000333333372
+  },
+  {
+   "shape": "exponential",
+   "variant": "B",
+   "h": 50.0,
+   "ratio": 1.0000000333333372
+  },
+  {
+   "shape": "Hordijk",
+   "variant": "A",
+   "h": 1.0,
+   "ratio": 1.000000003680444
+  },
+  {
+   "shape": "Hordijk",
+   "variant": "A",
+   "h": 10.0,
+   "ratio": 1.0000000035974266
+  },
+  {
+   "shape": "Hordijk",
+   "variant": "A",
+   "h": 50.0,
+   "ratio": 1.0000000032284597
+  },
+  {
+   "shape": "Hordijk",
+   "variant": "B",
+   "h": 1.0,
+   "ratio": 1.0000000036896683
+  },
+  {
+   "shape": "Hordijk",
+   "variant": "B",
+   "h": 10.0,
+   "ratio": 1.0000000036896683
+  },
+  {
+   "shape": "Hordijk",
+   "variant": "B",
+   "h": 50.0,
+   "ratio": 1.0000000036896681
+  },
+  {
+   "shape": "Gaussian",
+   "variant": "A",
+   "h": 1.0,
+   "ratio": 1.00000000665
+  },
+  {
+   "shape": "Gaussian",
+   "variant": "A",
+   "h": 10.0,
+   "ratio": 1.0000000064999999
+  },
+  {
+   "shape": "Gaussian",
+   "variant": "A",
+   "h": 50.0,
+   "ratio": 1.0000000058333334
+  },
+  {
+   "shape": "Gaussian",
+   "variant": "B",
+   "h": 1.0,
+   "ratio": 1.0000000066666668
+  },
+  {
+   "shape": "Gaussian",
+   "variant": "B",
+   "h": 10.0,
+   "ratio": 1.0000000066666668
+  },
+  {
+   "shape": "Gaussian",
+   "variant": "B",
+   "h": 50.0,
+   "ratio": 1.0000000066666666
+  },
+  {
+   "shape": "Hoover",
+   "variant": "A",
+   "h": 1.0,
+   "ratio": 1.0000000041136303
+  },
+  {
+   "shape": "Hoover",
+   "variant": "A",
+   "h": 10.0,
+   "ratio": 1.0000000040208417
+  },
+  {
+   "shape": "Hoover",
+   "variant": "A",
+   "h": 50.0,
+   "ratio": 1.0000000036084475
+  },
+  {
+   "shape": "Hoover",
+   "variant": "B",
+   "h": 1.0,
+   "ratio": 1.00000000412394
+  },
+  {
+   "shape": "Hoover",
+   "variant": "B",
+   "h": 10.0,
+   "ratio": 1.0000000041239403
+  },
+  {
+   "shape": "Hoover",
+   "variant": "B",
+   "h": 50.0,
+   "ratio": 1.0000000041239403
+  }
+ ],
+ "prism": [
+  {
+   "nu": 0.0,
+   "shape": "linear",
+   "W": 119.99943722007353,
+   "expected": 120.21459076182629,
+   "ratio": 0.9982102543427609,
+   "P_end_over_Pmax": 0.001793916880435204
+  },
+  {
+   "nu": 0.0,
+   "shape": "bilinear",
+   "W": 119.99712839327961,
+   "expected": 120.42753350490139,
+   "ratio": 0.9964260240237813,
+   "P_end_over_Pmax": 0.0019981028127998347
+  },
+  {
+   "nu": 0.0,
+   "shape": "exponential",
+   "W": 119.75477725765204,
+   "expected": 120.5042580522526,
+   "ratio": 0.9937804621453661,
+   "P_end_over_Pmax": 0.001995169242432101
+  },
+  {
+   "nu": 0.0,
+   "shape": "Hordijk",
+   "W": 119.99051586630769,
+   "expected": 120.59364020878658,
+   "ratio": 0.9949987052266215,
+   "P_end_over_Pmax": 0.0019822796172954335
+  },
+  {
+   "nu": 0.18,
+   "shape": "linear",
+   "W": 116.36109059956289,
+   "expected": 120.23410735427781,
+   "ratio": 0.9677877031739187,
+   "P_end_over_Pmax": 0.0019883753856449983
+  },
+  {
+   "nu": 0.18,
+   "shape": "bilinear",
+   "W": 116.34000073583287,
+   "expected": 120.41235505263025,
+   "ratio": 0.9661799296673717,
+   "P_end_over_Pmax": 0.0019677234563334842
+  },
+  {
+   "nu": 0.18,
+   "shape": "exponential",
+   "W": 116.07882028759664,
+   "expected": 120.48081739274261,
+   "ratio": 0.9634630873162459,
+   "P_end_over_Pmax": 0.0019946250462662025
+  },
+  {
+   "nu": 0.18,
+   "shape": "Hordijk",
+   "W": 116.31082812867817,
+   "expected": 120.58242088010343,
+   "ratio": 0.9645753276452083,
+   "P_end_over_Pmax": 0.001997873926860683
+  }
+ ]
+}

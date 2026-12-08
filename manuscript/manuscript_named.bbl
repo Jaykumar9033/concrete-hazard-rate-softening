@@ -1,0 +1,279 @@
+\begin{thebibliography}{29}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Banciu and Mirchandani(2013)}]{BanciuMirchandani2013}
+\bibinfo{author}{Banciu, M.}, \bibinfo{author}{Mirchandani, P.},
+  \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{New results concerning probability distributions with
+  increasing generalized failure rates}.
+\newblock \bibinfo{journal}{Operations Research} \bibinfo{volume}{61},
+  \bibinfo{pages}{925--931}.
+\newblock \DOIprefix\doi{10.1287/opre.2013.1198}.
+%Type = Article
+\bibitem[{Ba{\v{z}}ant(1976)}]{Bazant1976}
+\bibinfo{author}{Ba{\v{z}}ant, Z.P.}, \bibinfo{year}{1976}.
+\newblock \bibinfo{title}{Instability, ductility, and size effect in
+  strain-softening concrete}.
+\newblock \bibinfo{journal}{Journal of the Engineering Mechanics Division
+  (ASCE)} \bibinfo{volume}{102}, \bibinfo{pages}{331--344}.
+\newblock \DOIprefix\doi{10.1061/JMCEA3.0002111}.
+%Type = Inproceedings
+\bibitem[{Ba{\v{z}}ant and Becq-Giraudon(2001)}]{BazantBecqGiraudon2001}
+\bibinfo{author}{Ba{\v{z}}ant, Z.P.}, \bibinfo{author}{Becq-Giraudon, E.},
+  \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Estimation of fracture energy from basic
+  characteristics of concrete}, in: \bibinfo{editor}{de~Borst, R.}, et~al.
+  (Eds.), \bibinfo{booktitle}{Fracture Mechanics of Concrete Structures,
+  Proceedings of FraMCoS-4}.
+\newblock \URLprefix \url{https://framcos.org/FraMCoS-4/491.pdf}.
+%Type = Article
+\bibitem[{Ba{\v{z}}ant and Becq-Giraudon(2002)}]{BazantBecqGiraudon2002}
+\bibinfo{author}{Ba{\v{z}}ant, Z.P.}, \bibinfo{author}{Becq-Giraudon, E.},
+  \bibinfo{year}{2002}.
+\newblock \bibinfo{title}{Statistical prediction of fracture parameters of
+  concrete and implications for choice of testing standard}.
+\newblock \bibinfo{journal}{Cement and Concrete Research} \bibinfo{volume}{32},
+  \bibinfo{pages}{529--556}.
+\newblock \DOIprefix\doi{10.1016/S0008-8846(01)00723-2}.
+%Type = Article
+\bibitem[{Ba{\v{z}}ant and Oh(1983)}]{BazantOh1983}
+\bibinfo{author}{Ba{\v{z}}ant, Z.P.}, \bibinfo{author}{Oh, B.H.},
+  \bibinfo{year}{1983}.
+\newblock \bibinfo{title}{Crack band theory for fracture of concrete}.
+\newblock \bibinfo{journal}{Mat{\'e}riaux et Constructions}
+  \bibinfo{volume}{16}, \bibinfo{pages}{155--177}.
+\newblock \DOIprefix\doi{10.1007/BF02486267}.
+%Type = Book
+\bibitem[{Ba{\v{z}}ant and Planas(2019)}]{BazantPlanas1998}
+\bibinfo{author}{Ba{\v{z}}ant, Z.P.}, \bibinfo{author}{Planas, J.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Fracture and Size Effect in Concrete and Other
+  Quasibrittle Materials}.
+\newblock \bibinfo{publisher}{Routledge}, \bibinfo{address}{London}.
+\newblock \DOIprefix\doi{10.1201/9780203756799}. \bibinfo{note}{first published
+  1998 by CRC Press}.
+%Type = Article
+\bibitem[{de~Borst(1987)}]{deBorst1987}
+\bibinfo{author}{de~Borst, R.}, \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{Computation of post-bifurcation and post-failure
+  behavior of strain-softening solids}.
+\newblock \bibinfo{journal}{Computers \& Structures} \bibinfo{volume}{25},
+  \bibinfo{pages}{211--224}.
+\newblock \DOIprefix\doi{10.1016/0045-7949(87)90144-1}.
+%Type = Article
+\bibitem[{Carpinteri(1989)}]{Carpinteri1989}
+\bibinfo{author}{Carpinteri, A.}, \bibinfo{year}{1989}.
+\newblock \bibinfo{title}{Cusp catastrophe interpretation of fracture
+  instability}.
+\newblock \bibinfo{journal}{Journal of the Mechanics and Physics of Solids}
+  \bibinfo{volume}{37}, \bibinfo{pages}{567--582}.
+\newblock \DOIprefix\doi{10.1016/0022-5096(89)90029-X}.
+%Type = Article
+\bibitem[{Cornelissen et~al.(1986)Cornelissen, Hordijk and
+  Reinhardt}]{Cornelissen1986}
+\bibinfo{author}{Cornelissen, H.A.W.}, \bibinfo{author}{Hordijk, D.A.},
+  \bibinfo{author}{Reinhardt, H.W.}, \bibinfo{year}{1986}.
+\newblock \bibinfo{title}{Experimental determination of crack softening
+  characteristics of normalweight and lightweight concrete}.
+\newblock \bibinfo{journal}{Heron} \bibinfo{volume}{31},
+  \bibinfo{pages}{45--56}.
+\newblock \URLprefix
+  \url{https://repository.tudelft.nl/record/uuid:08c29b39-5c60-4ab6-b9d5-643d11007f7c}.
+%Type = Article
+\bibitem[{Daniels(1945)}]{Daniels1945}
+\bibinfo{author}{Daniels, H.E.}, \bibinfo{year}{1945}.
+\newblock \bibinfo{title}{The statistical theory of the strength of bundles of
+  threads. {I}}.
+\newblock \bibinfo{journal}{Proceedings of the Royal Society of London. Series
+  A} \bibinfo{volume}{183}, \bibinfo{pages}{405--435}.
+\newblock \DOIprefix\doi{10.1098/rspa.1945.0011}.
+%Type = Article
+\bibitem[{Dean et~al.(2026)Dean, Mavani, Bahtiri, Arash and
+  Rolfes}]{DeanEtAl2026}
+\bibinfo{author}{Dean, A.}, \bibinfo{author}{Mavani, J.},
+  \bibinfo{author}{Bahtiri, B.}, \bibinfo{author}{Arash, B.},
+  \bibinfo{author}{Rolfes, R.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{A hybrid electromechanical phase-field and deep
+  learning framework for predicting fracture in dielectric nanocomposites}.
+\newblock \bibinfo{journal}{Engineering Fracture Mechanics}
+  \bibinfo{volume}{335}, \bibinfo{pages}{111906}.
+\newblock \DOIprefix\doi{10.1016/j.engfracmech.2026.111906}.
+%Type = Article
+\bibitem[{Grassl et~al.(2012)Grassl, Gr{\'e}goire, Rojas~Solano and
+  Pijaudier-Cabot}]{Grassl2012}
+\bibinfo{author}{Grassl, P.}, \bibinfo{author}{Gr{\'e}goire, D.},
+  \bibinfo{author}{Rojas~Solano, L.B.}, \bibinfo{author}{Pijaudier-Cabot, G.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Meso-scale modelling of the size effect on the
+  fracture process zone of concrete}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{49}, \bibinfo{pages}{1818--1827}.
+\newblock \DOIprefix\doi{10.1016/j.ijsolstr.2012.03.023}.
+  \bibinfo{note}{accepted version: arXiv:1107.2311v2}.
+%Type = Article
+\bibitem[{Gr{\'e}goire et~al.(2013)Gr{\'e}goire, Rojas-Solano and
+  Pijaudier-Cabot}]{Gregoire2013}
+\bibinfo{author}{Gr{\'e}goire, D.}, \bibinfo{author}{Rojas-Solano, L.B.},
+  \bibinfo{author}{Pijaudier-Cabot, G.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Failure and size effect for notched and unnotched
+  concrete beams}.
+\newblock \bibinfo{journal}{International Journal for Numerical and Analytical
+  Methods in Geomechanics} \bibinfo{volume}{37}, \bibinfo{pages}{1434--1452}.
+\newblock \DOIprefix\doi{10.1002/nag.2180}.
+%Type = Article
+\bibitem[{Hidalgo et~al.(2001)Hidalgo, Kun and
+  Herrmann}]{HidalgoKunHerrmann2001}
+\bibinfo{author}{Hidalgo, R.C.}, \bibinfo{author}{Kun, F.},
+  \bibinfo{author}{Herrmann, H.J.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Bursts in a fiber bundle model with continuous
+  damage}.
+\newblock \bibinfo{journal}{Physical Review E} \bibinfo{volume}{64},
+  \bibinfo{pages}{066122}.
+\newblock \DOIprefix\doi{10.1103/PhysRevE.64.066122}.
+%Type = Article
+\bibitem[{Hillerborg et~al.(1976)Hillerborg, Mod{\'e}er and
+  Petersson}]{Hillerborg1976}
+\bibinfo{author}{Hillerborg, A.}, \bibinfo{author}{Mod{\'e}er, M.},
+  \bibinfo{author}{Petersson, P.E.}, \bibinfo{year}{1976}.
+\newblock \bibinfo{title}{Analysis of crack formation and crack growth in
+  concrete by means of fracture mechanics and finite elements}.
+\newblock \bibinfo{journal}{Cement and Concrete Research} \bibinfo{volume}{6},
+  \bibinfo{pages}{773--781}.
+\newblock \DOIprefix\doi{10.1016/0008-8846(76)90007-7}.
+%Type = Article
+\bibitem[{Hoover and Ba{\v{z}}ant(2014)}]{HooverBazant2014}
+\bibinfo{author}{Hoover, C.G.}, \bibinfo{author}{Ba{\v{z}}ant, Z.P.},
+  \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Cohesive crack, size effect, crack band and
+  work-of-fracture models compared to comprehensive concrete fracture tests}.
+\newblock \bibinfo{journal}{International Journal of Fracture}
+  \bibinfo{volume}{187}, \bibinfo{pages}{133--143}.
+\newblock \DOIprefix\doi{10.1007/s10704-013-9926-0}.
+%Type = Article
+\bibitem[{Hoover et~al.(2013)Hoover, Ba{\v{z}}ant, Vorel, Wendner and
+  Hubler}]{Hoover2013}
+\bibinfo{author}{Hoover, C.G.}, \bibinfo{author}{Ba{\v{z}}ant, Z.P.},
+  \bibinfo{author}{Vorel, J.}, \bibinfo{author}{Wendner, R.},
+  \bibinfo{author}{Hubler, M.H.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Comprehensive concrete fracture tests: description
+  and results}.
+\newblock \bibinfo{journal}{Engineering Fracture Mechanics}
+  \bibinfo{volume}{114}, \bibinfo{pages}{92--103}.
+\newblock \DOIprefix\doi{10.1016/j.engfracmech.2013.08.007}.
+%Type = Article
+\bibitem[{Jir{\'a}sek and Bauer(2012)}]{JirasekBauer2012}
+\bibinfo{author}{Jir{\'a}sek, M.}, \bibinfo{author}{Bauer, M.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Numerical aspects of the crack band approach}.
+\newblock \bibinfo{journal}{Computers \& Structures}
+  \bibinfo{volume}{110--111}, \bibinfo{pages}{60--78}.
+\newblock \DOIprefix\doi{10.1016/j.compstruc.2012.06.006}.
+%Type = Article
+\bibitem[{Krajcinovic and Silva(1982)}]{KrajcinovicSilva1982}
+\bibinfo{author}{Krajcinovic, D.}, \bibinfo{author}{Silva, M.A.G.},
+  \bibinfo{year}{1982}.
+\newblock \bibinfo{title}{Statistical aspects of the continuous damage theory}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{18}, \bibinfo{pages}{551--562}.
+\newblock \DOIprefix\doi{10.1016/0020-7683(82)90039-7}.
+%Type = Article
+\bibitem[{Lariviere(2006)}]{Lariviere2006}
+\bibinfo{author}{Lariviere, M.A.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{A note on probability distributions with increasing
+  generalized failure rates}.
+\newblock \bibinfo{journal}{Operations Research} \bibinfo{volume}{54},
+  \bibinfo{pages}{602--604}.
+\newblock \DOIprefix\doi{10.1287/opre.1060.0282}.
+%Type = Article
+\bibitem[{Lariviere and Porteus(2001)}]{LarivierePorteus2001}
+\bibinfo{author}{Lariviere, M.A.}, \bibinfo{author}{Porteus, E.L.},
+  \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Selling to the newsvendor: an analysis of price-only
+  contracts}.
+\newblock \bibinfo{journal}{Manufacturing \& Service Operations Management}
+  \bibinfo{volume}{3}, \bibinfo{pages}{293--305}.
+\newblock \DOIprefix\doi{10.1287/msom.3.4.293.9971}.
+%Type = Article
+\bibitem[{Li et~al.(2012)Li, Cao and Su}]{LiCaoSu2012}
+\bibinfo{author}{Li, X.}, \bibinfo{author}{Cao, W.G.}, \bibinfo{author}{Su,
+  Y.H.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{A statistical damage constitutive model for softening
+  behavior of rocks}.
+\newblock \bibinfo{journal}{Engineering Geology} \bibinfo{volume}{143--144},
+  \bibinfo{pages}{1--17}.
+\newblock \DOIprefix\doi{10.1016/j.enggeo.2012.05.005}.
+%Type = Article
+\bibitem[{van Mier and Shi(2002)}]{VanMierShi2002}
+\bibinfo{author}{van Mier, J.G.M.}, \bibinfo{author}{Shi, C.},
+  \bibinfo{year}{2002}.
+\newblock \bibinfo{title}{Stability issues in uniaxial tensile tests on brittle
+  disordered materials}.
+\newblock \bibinfo{journal}{International Journal of Solids and Structures}
+  \bibinfo{volume}{39}, \bibinfo{pages}{3359--3372}.
+\newblock \DOIprefix\doi{10.1016/S0020-7683(02)00159-2}.
+%Type = Article
+\bibitem[{Oliver(1989)}]{Oliver1989}
+\bibinfo{author}{Oliver, J.}, \bibinfo{year}{1989}.
+\newblock \bibinfo{title}{A consistent characteristic length for smeared
+  cracking models}.
+\newblock \bibinfo{journal}{International Journal for Numerical Methods in
+  Engineering} \bibinfo{volume}{28}, \bibinfo{pages}{461--474}.
+\newblock \DOIprefix\doi{10.1002/nme.1620280214}.
+%Type = Techreport
+\bibitem[{Petersson(1981)}]{Petersson1981}
+\bibinfo{author}{Petersson, P.E.}, \bibinfo{year}{1981}.
+\newblock \bibinfo{title}{Crack growth and development of fracture zones in
+  plain concrete and similar materials}.
+\newblock \bibinfo{type}{Report} \bibinfo{number}{TVBM-1006}. Division of
+  Building Materials, Lund Institute of Technology.
+\newblock \URLprefix \url{https://lup.lub.lu.se/record/1272935}.
+%Type = Article
+\bibitem[{Pradhan et~al.(2010)Pradhan, Hansen and Chakrabarti}]{Pradhan2010}
+\bibinfo{author}{Pradhan, S.}, \bibinfo{author}{Hansen, A.},
+  \bibinfo{author}{Chakrabarti, B.K.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Failure processes in elastic fiber bundles}.
+\newblock \bibinfo{journal}{Reviews of Modern Physics} \bibinfo{volume}{82},
+  \bibinfo{pages}{499--555}.
+\newblock \DOIprefix\doi{10.1103/RevModPhys.82.499}.
+%Type = Article
+\bibitem[{Ren(2025)}]{Ren2025}
+\bibinfo{author}{Ren, H.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{CDF}-generated damage laws: admissibility,
+  {Gamma}-convergence to {Griffith} fracture, and well-posedness}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2506.06949}
+  \DOIprefix\doi{10.48550/arXiv.2506.06949}.
+%Type = Article
+\bibitem[{Taylor et~al.(1976)Taylor, Beresford and
+  Wilson}]{TaylorBeresfordWilson1976}
+\bibinfo{author}{Taylor, R.L.}, \bibinfo{author}{Beresford, P.J.},
+  \bibinfo{author}{Wilson, E.L.}, \bibinfo{year}{1976}.
+\newblock \bibinfo{title}{A non-conforming element for stress analysis}.
+\newblock \bibinfo{journal}{International Journal for Numerical Methods in
+  Engineering} \bibinfo{volume}{10}, \bibinfo{pages}{1211--1219}.
+\newblock \DOIprefix\doi{10.1002/nme.1620100602}.
+%Type = Article
+\bibitem[{Wendner et~al.(2015)Wendner, Vorel, Smith, Hoover, Ba{\v{z}}ant and
+  Cusatis}]{Wendner2015}
+\bibinfo{author}{Wendner, R.}, \bibinfo{author}{Vorel, J.},
+  \bibinfo{author}{Smith, J.}, \bibinfo{author}{Hoover, C.G.},
+  \bibinfo{author}{Ba{\v{z}}ant, Z.P.}, \bibinfo{author}{Cusatis, G.},
+  \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Characterization of concrete failure behavior: a
+  comprehensive experimental database for the calibration and validation of
+  concrete models}.
+\newblock \bibinfo{journal}{Materials and Structures} \bibinfo{volume}{48},
+  \bibinfo{pages}{3603--3626}.
+\newblock \DOIprefix\doi{10.1617/s11527-014-0426-0}.
+
+\end{thebibliography}
