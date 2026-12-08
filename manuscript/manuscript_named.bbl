@@ -1,4 +1,4 @@
-\begin{thebibliography}{29}
+\begin{thebibliography}{30}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 \providecommand{\url}[1]{\texttt{#1}}
 \providecommand{\href}[2]{#2}
@@ -213,6 +213,15 @@
 \newblock \bibinfo{journal}{Engineering Geology} \bibinfo{volume}{143--144},
   \bibinfo{pages}{1--17}.
 \newblock \DOIprefix\doi{10.1016/j.enggeo.2012.05.005}.
+%Type = Misc
+\bibitem[{Mavani and Mavani(2026)}]{MavaniMavaniSlow2026}
+\bibinfo{author}{Mavani, J.}, \bibinfo{author}{Mavani, R.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Slow dynamics in fracturing concrete: relaxation
+  spectra and crack-band scaling of contact conditioning}.
+\newblock \URLprefix
+  \url{https://github.com/Jaykumar9033/slow-dynamics-concrete/blob/main/manuscript.pdf}.
+  \bibinfo{note}{public manuscript}.
 %Type = Article
 \bibitem[{van Mier and Shi(2002)}]{VanMierShi2002}
 \bibinfo{author}{van Mier, J.G.M.}, \bibinfo{author}{Shi, C.},
